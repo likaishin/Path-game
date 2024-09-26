@@ -1,10 +1,35 @@
 # My Personal Project
 
-## A subtitle
+## Project description (Task 2)
 
-A *bulleted* list:
-- item 1
-- item 2
-- item 3
+### What will the application *do*?
 
-An example of text with **bold** and *italic* fonts.  
+The application will be a simple pattern memorization game that increments in difficulty 
+as the user progresses through stages. The game will begin with a 3x3 grid lay out, with
+a circle in a random grid that indicates starting position of the user. There will then be 
+a path ("pattern") that is first shown to the user with each movement of the circle leaving 
+a colored trail, after which the circle will reset to the initial tile it was located. 
+The user must then follow that **exact** path in the grid in order to progress through the 
+level. As the stages progress, the grid will increase in size, and the path length or pattern
+ the user has to follow will grow in complexity. 
+
+### *Who* will use it?
+
+There are no restrictions for who can use the application. It is meant as a fun mini game that 
+anyone with a basic understanding of the game can play. 
+
+### Why is this project project of interest to *you*?
+
+I have always had an interest video games ever since I was a little kid. In particular, I 
+found games with a simple concept at its core very interesting. I belive that in order for 
+a game to be considered "good" it must have user friendliness, can be played multiple times, 
+and challenging in some aspect. Although this is a rather primitive game, I think it nicely 
+encapsulates my idea of what a "good" game would be, with the control and concept of the game
+being very simple, it can be played over and over again, and the difficulty increments.
+
+## User stories (Task 3)
+
+-As a user, I want to be able to add my score onto the leaderboard
+-As a user, I want to be able to view the leaderboard
+-As a user, I want to be able to be able to change the color of my trail
+-As a user, I want to be able to restart a level
