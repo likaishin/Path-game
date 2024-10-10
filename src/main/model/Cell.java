@@ -2,6 +2,8 @@ package model;
 
 import org.junit.jupiter.api.ClassOrderer.Random;
 
+//Inspired by snake game lab
+
 /*
  * Represents a singular block on the playing grid
  */
