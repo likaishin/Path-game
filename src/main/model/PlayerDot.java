@@ -11,28 +11,32 @@ import org.junit.jupiter.api.ClassOrderer.Random;
  */
 public class PlayerDot {
 
+    public static final int DOT_STARTING_SIZE = 30;
+
     private int size;
     private Cell playerDot;
     private List<Cell> trail;
-    private Random dotStartingX;
-    private Random dotStartingY;
 
     public PlayerDot(){
-        this.playerDot = null;
-        trail = null;
-        size = 0;
+        this.playerDot = new Cell(10, 10);
+        this.trail = new LinkedList<Cell>();
+        this.size = DOT_STARTING_SIZE;
     }
 
-    public Cell getDotPosition(){
-        return playerDot; //stub
+    public int getDotX(){
+        return playerDot.getCellX(); 
+    }
+
+    public int getDotY(){
+        return playerDot.getCellY();
     }
 
     public int getDotSize(){
-        return 0;  //stub
+        return size;  
     }
 
     public List<Cell> getTrail(){
-        return null;  //stub
+        return trail;  
     }
 
     // MODIFIES: this

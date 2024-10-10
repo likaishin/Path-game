@@ -16,11 +16,11 @@ public class Cell{
     }
 
     public int getCellX(){
-        return x;  //stub
+        return x;
     }
 
     public int getCellY(){
-        return y;  //stub
+        return y;
     }
 
 

@@ -19,5 +19,7 @@ public class PlayerDotTest {
     void testConstructor(){
         assertTrue(testPlayerDot.getTrail().isEmpty());
         assertEquals(30, testPlayerDot.getDotSize());
+        assertEquals(10, testPlayerDot.getDotX());
+        assertEquals(10, testPlayerDot.getDotY());
     }
 }
