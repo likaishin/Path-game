@@ -3,9 +3,11 @@ package model;
 public class Score {
 
     private int score;
+    private String playerName;
 
-    public Score(){
+    public Score(String x){
         this.score = 0;
+        this.playerName = x;
     }
 
 
@@ -15,6 +17,10 @@ public class Score {
     public int increaseScore(int x){
         this.score += x;
         return score;
+    }
+
+    public String getPlayerName(){
+        return playerName;
     }
 
     public int getScore(){

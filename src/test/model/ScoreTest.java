@@ -10,12 +10,13 @@ public class ScoreTest {
 
     @BeforeEach
     void runBefore(){
-        testScore = new Score();
+        testScore = new Score("Bob");
     }
 
     @Test
     void testConstructor(){
         assertEquals(0, testScore.getScore());
+        assertEquals("Bob", testScore.getPlayerName());
     }
 
     @Test

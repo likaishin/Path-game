@@ -43,7 +43,16 @@ public class PlayerDot {
         //stub
     }
 
+    public void moveRight(){
 
+    }
 
+    public void moveUp(){
+
+    }
+
+    public void moveDown(){
+        
+    }
 
 }
