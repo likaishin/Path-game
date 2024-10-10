@@ -12,14 +12,14 @@ public class PlayerDotTest {
 
     @BeforeEach
     void runBefore(){
-        testPlayerDot = new PlayerDot();
+        testPlayerDot = new PlayerDot(new Cell(GameBoard.BOARD_COL / 2, GameBoard.BOARD_ROW / 2));
     }
 
     @Test
     void testConstructor(){
         assertTrue(testPlayerDot.getTrail().isEmpty());
         assertEquals(30, testPlayerDot.getDotSize());
-        assertEquals(10, testPlayerDot.getDotX());
-        assertEquals(10, testPlayerDot.getDotY());
+        assertEquals(GameBoard.BOARD_COL / 2, testPlayerDot.getDotX());
+        assertEquals(GameBoard.BOARD_ROW / 2, testPlayerDot.getDotY());
     }
 }

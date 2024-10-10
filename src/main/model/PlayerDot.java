@@ -15,8 +15,8 @@ public class PlayerDot {
     private Cell playerDot;
     private List<Cell> trail;
 
-    public PlayerDot(){
-        this.playerDot = new Cell(10, 10);
+    public PlayerDot(Cell dot){
+        this.playerDot = dot;
         this.trail = new LinkedList<Cell>();
         this.size = DOT_STARTING_SIZE;
     }
@@ -52,7 +52,7 @@ public class PlayerDot {
     }
 
     public void moveDown(){
-        
+
     }
 
 }
