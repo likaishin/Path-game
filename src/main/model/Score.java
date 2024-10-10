@@ -6,7 +6,7 @@ public class Score {
     private int startingScore;
 
     public Score(){
-        score = 0;
+        this.score = 0;
     }
 
 
@@ -14,6 +14,11 @@ public class Score {
     // MODIFIES: this
     // EFFECTS: increase the score by x
     public int increaseScore(int x){
-        return 0;
+        this.score += x;
+        return score;
+    }
+
+    public int getScore(){
+        return score;
     }
 }

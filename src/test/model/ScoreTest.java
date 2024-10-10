@@ -15,14 +15,14 @@ public class ScoreTest {
 
     @Test
     void testConstructor(){
-        assertEquals(0, testScore);
+        assertEquals(0, testScore.getScore());
     }
 
     @Test
     void testIncreaseScore(){
         testScore.increaseScore(10);
-        assertEquals(10, testScore);
+        assertEquals(10, testScore.getScore());
         testScore.increaseScore(5);
-        assertEquals(15, testScore);
+        assertEquals(15, testScore.getScore());
     }
 }
