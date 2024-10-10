@@ -3,7 +3,6 @@ package model;
 public class Score {
 
     private int score;
-    private int startingScore;
 
     public Score(){
         this.score = 0;

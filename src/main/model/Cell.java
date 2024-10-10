@@ -1,13 +1,13 @@
 package model;
 
-import org.junit.jupiter.api.ClassOrderer.Random;
-
-//Inspired by snake game lab
+//adapted from snake game lab
 
 /*
  * Represents a singular block on the playing grid
  */
 public class Cell{
+
+    public static final int CELL_PIXLES = 50;
 
     private int x;
     private int y;

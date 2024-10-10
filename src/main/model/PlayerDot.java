@@ -3,8 +3,6 @@ package model;
 import java.util.LinkedList;
 import java.util.List;
 
-import org.junit.jupiter.api.ClassOrderer.Random;
-
 
 /*
  * A dot in the game grid meant to represent the player location in the grid
@@ -40,9 +38,8 @@ public class PlayerDot {
     }
 
     // MODIFIES: this
-    // EFFECTS: moves the player dot in the specified direction and adds
-    // the previous block the player dot was at into trail
-    public void move(){
+    // EFFECTS: moves the player dot in left and adds previous location into trail
+    public void moveLeft(){
         //stub
     }
 
