@@ -11,7 +11,7 @@ public class GameBoard {
     public static final int BOARD_COL = 7;
     public static final int BOARD_ROW = 7;
 
-    PlayerDot playerDot;
+    private PlayerDot playerDot;
     Score score;
     Color color;
 
@@ -22,4 +22,11 @@ public class GameBoard {
         score = new Score(x);
     }
 
+    public PlayerDot getPlayerDot() {
+        return this.playerDot;
+    }
+
+    public Boolean isOver() {
+        return (playerDot.getDotColumn() < 0);
+    }
 }

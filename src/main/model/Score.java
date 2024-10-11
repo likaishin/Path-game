@@ -1,7 +1,9 @@
 package model;
+
 /*
  * The scoreo of the current game being played, also stores the player name
  */
+
 public class Score {
 
     private int score;

@@ -26,13 +26,11 @@ public class Scoreboard extends JPanel {
         scoreLabel.setPreferredSize(new Dimension(SCORE_LABEL_WIDTH, LABEL_HEIGHT));
         add(levelLabel);
         add(scoreLabel);
-
-        }
-
-        public void update(int level, int score) {
-            levelLabel.setText(LEVEL_LABEL_STRING + level);
-            scoreLabel.setText(SCORE_LABEL_STRING + score);
-            repaint();
-        }
     }
+
+    public void update(int level, int score) {
+        levelLabel.setText(LEVEL_LABEL_STRING + level);
+        scoreLabel.setText(SCORE_LABEL_STRING + score);
+    }
+}
 
