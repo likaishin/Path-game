@@ -3,6 +3,10 @@ package model;
 import java.util.LinkedList;
 import java.util.List;
 
+/*
+ * A list of scores meant to represent a leaderboard with player name and their score
+ */
+
 public class Leaderboard {
 
     private List<Score> leaderboard;

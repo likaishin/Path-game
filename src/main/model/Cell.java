@@ -5,6 +5,7 @@ package model;
 /*
  * Represents a singular block on the playing grid
  */
+
 public class Cell {
 
     public static final int CELL_PIXLES = 10;

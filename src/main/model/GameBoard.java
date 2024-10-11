@@ -1,10 +1,11 @@
 package model;
 
 // adapted from snake game lab
+/*
+ * Represents the grid on which the game is played of size BOARD_COL * BOARD_ROW
+ */
 
 import java.awt.Color;
-
-
 
 public class GameBoard {
     public static final int BOARD_COL = 7;
