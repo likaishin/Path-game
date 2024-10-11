@@ -18,7 +18,7 @@ public class GameBoardTest {
 
     @Test
     void testConstructor() {
-        assertEquals("Pam", testGameBoard.score.getPlayerName());
+        assertEquals("Pam", testGameBoard.getScore().getPlayerName());
         assertEquals(GameBoard.BOARD_COL / 2, testGameBoard.getPlayerDot().getDotColumn());
         assertEquals(GameBoard.BOARD_ROW / 2, testGameBoard.getPlayerDot().getDotRow());
         assertEquals(new Color(0,0,0), testGameBoard.getPlayerDot().getColor());

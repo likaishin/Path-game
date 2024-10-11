@@ -25,7 +25,7 @@ public class Leaderboard {
         leaderboard.add(s);
     }
 
-    public Score getLeaderboardScore(int x) {
+    public Score getScoreIndex(int x) {
         return leaderboard.get(x);
     }
 

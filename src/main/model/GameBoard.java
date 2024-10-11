@@ -12,8 +12,7 @@ public class GameBoard {
     public static final int BOARD_ROW = 7;
 
     private PlayerDot playerDot;
-    Score score;
-    Color color;
+    private Score score;
 
 
     // EFFECTS: playerDot is at the center of the screen
@@ -28,5 +27,9 @@ public class GameBoard {
 
     public Boolean isOver() {
         return (playerDot.getDotColumn() < 0);
+    }
+
+    public Score getScore() {
+        return this.score;
     }
 }

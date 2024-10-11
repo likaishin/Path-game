@@ -30,10 +30,10 @@ public class LeaderboardTest {
     void testAddScore() {
         testLeaderboard.addScore(playerOne);
         assertEquals(1, testLeaderboard.getSize());
-        assertEquals(playerOne, testLeaderboard.getLeaderboardScore(0));
+        assertEquals(playerOne, testLeaderboard.getScoreIndex(0));
         testLeaderboard.addScore(playerTwo);
         assertEquals(2, testLeaderboard.getSize());
-        assertEquals(playerTwo, testLeaderboard.getLeaderboardScore(1));
+        assertEquals(playerTwo, testLeaderboard.getScoreIndex(1));
     }
 
     @Test
