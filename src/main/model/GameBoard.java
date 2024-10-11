@@ -1,5 +1,7 @@
 package model;
 
+import java.awt.Color;
+
 public class GameBoard {
     public static final int BOARD_COL = 7;
     public static final int BOARD_ROW = 7;
@@ -9,8 +11,8 @@ public class GameBoard {
 
 
     // EFFECTS: playerDot is at the center of the screen
-    public GameBoard(String x){
-        playerDot = new PlayerDot(new Cell(GameBoard.BOARD_COL / 2, GameBoard.BOARD_ROW / 2));
+    public GameBoard(String x) {
+        playerDot = new PlayerDot(new Cell(GameBoard.BOARD_COL / 2, GameBoard.BOARD_ROW / 2), new Color(0,0,0));
         score = new Score(x);
     }
 

@@ -31,5 +31,5 @@ being very simple, it can be played over and over again, and the difficulty incr
 
 - As a user, I want to be able to add my score onto the leaderboard
 - As a user, I want to be able to view the leaderboard
-- As a user, I want to be able to be able to change the color of my trail
+- As a user, I want to be able to be able to change the color of my dot
 - As a user, I want to be able to restart a level
