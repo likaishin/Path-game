@@ -13,7 +13,7 @@ public class LeaderboardTest {
     private Score playerOne;
     private Score playerTwo;
     @BeforeEach
-    void runBefore(){
+    void runBefore() {
         testLeaderboard = new Leaderboard();
         playerOne = new Score("Jim");
         playerOne.increaseScore(10);
@@ -22,12 +22,12 @@ public class LeaderboardTest {
     }
 
     @Test
-    void testConstructor(){
+    void testConstructor() {
         assertEquals(0, testLeaderboard.getSize());
     }
 
     @Test
-    void testAddScore(){
+    void testAddScore() {
         testLeaderboard.addScore(playerOne);
         assertEquals(1, testLeaderboard.getSize());
         assertEquals(playerOne, testLeaderboard.getLeaderboardScore(0));
@@ -37,7 +37,7 @@ public class LeaderboardTest {
     }
 
     @Test
-    void testResetLeaderboard(){
+    void testResetLeaderboard() {
         testLeaderboard.addScore(playerOne);
         testLeaderboard.addScore(playerTwo);
         assertEquals(2, testLeaderboard.getSize());

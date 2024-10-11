@@ -10,8 +10,9 @@ public class GameBoard {
     public static final int BOARD_COL = 7;
     public static final int BOARD_ROW = 7;
 
-    private PlayerDot playerDot;
-    private Score score;
+    PlayerDot playerDot;
+    Score score;
+    Color color;
 
 
     // EFFECTS: playerDot is at the center of the screen

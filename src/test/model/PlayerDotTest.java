@@ -13,12 +13,12 @@ public class PlayerDotTest {
     private PlayerDot testPlayerDot;
 
     @BeforeEach
-    void runBefore(){
+    void runBefore() {
         testPlayerDot = new PlayerDot(new Cell(GameBoard.BOARD_COL / 2, GameBoard.BOARD_ROW / 2), new Color(0,0,0));
     }
 
     @Test
-    void testConstructor(){
+    void testConstructor() {
         assertTrue(testPlayerDot.getTrail().isEmpty());
         assertEquals(30, testPlayerDot.getDotSize());
         assertEquals(GameBoard.BOARD_COL / 2, testPlayerDot.getDotColumn());
@@ -26,14 +26,14 @@ public class PlayerDotTest {
     }
 
     @Test
-    void testSetColor(){
+    void testSetColor() {
         assertEquals(new Color(0,0,0), testPlayerDot.getColor());
         testPlayerDot.setColor(new Color(100, 100, 100));
         assertEquals(new Color(100, 100, 100), testPlayerDot.getColor());
     }
 
     @Test
-    void testMoveLeft(){
+    void testMoveLeft() {
         testPlayerDot.moveLeft();
         assertEquals((GameBoard.BOARD_COL / 2) - 1, testPlayerDot.getDotColumn());
         assertEquals(1, testPlayerDot.getTrail().size());
@@ -47,7 +47,7 @@ public class PlayerDotTest {
     }
 
     @Test
-    void testMoveRight(){
+    void testMoveRight() {
         testPlayerDot.moveRight();
         assertEquals((GameBoard.BOARD_COL / 2) + 1, testPlayerDot.getDotColumn());
         assertEquals(1, testPlayerDot.getTrail().size());
@@ -61,7 +61,7 @@ public class PlayerDotTest {
     }
 
     @Test
-    void testMoveUp(){
+    void testMoveUp() {
         testPlayerDot.moveUp();
         assertEquals((GameBoard.BOARD_ROW / 2) + 1, testPlayerDot.getDotRow());
         assertEquals(1, testPlayerDot.getTrail().size());
@@ -75,7 +75,7 @@ public class PlayerDotTest {
     }
 
     @Test
-    void testMoveDown(){
+    void testMoveDown() {
         testPlayerDot.moveDown();
         assertEquals((GameBoard.BOARD_ROW / 2) - 1, testPlayerDot.getDotRow());
         assertEquals(1, testPlayerDot.getTrail().size());

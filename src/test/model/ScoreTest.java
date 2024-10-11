@@ -9,18 +9,18 @@ public class ScoreTest {
     private Score testScore;
 
     @BeforeEach
-    void runBefore(){
+    void runBefore() {
         testScore = new Score("Dwight");
     }
 
     @Test
-    void testConstructor(){
+    void testConstructor() {
         assertEquals(0, testScore.getScore());
         assertEquals("Dwight", testScore.getPlayerName());
     }
 
     @Test
-    void testIncreaseScore(){
+    void testIncreaseScore() {
         testScore.increaseScore(10);
         assertEquals(10, testScore.getScore());
         testScore.increaseScore(5);
