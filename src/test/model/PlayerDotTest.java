@@ -28,7 +28,7 @@ public class PlayerDotTest {
     @Test
     void testSetColor() {
         assertEquals(new Color(0,0,0), testPlayerDot.getColor());
-        testPlayerDot.setColor(new Color(100, 100, 100));
+        testPlayerDot.setColor(100, 100, 100);
         assertEquals(new Color(100, 100, 100), testPlayerDot.getColor());
     }
 
