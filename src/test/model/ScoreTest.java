@@ -26,4 +26,6 @@ public class ScoreTest {
         testScore.increaseScore(5);
         assertEquals(15, testScore.getScore());
     }
+
+    
 }
