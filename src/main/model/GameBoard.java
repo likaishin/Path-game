@@ -1,6 +1,10 @@
 package model;
 
+// adapted from snake game lab
+
 import java.awt.Color;
+
+
 
 public class GameBoard {
     public static final int BOARD_COL = 7;

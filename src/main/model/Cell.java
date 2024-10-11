@@ -1,28 +1,28 @@
 package model;
 
-//adapted from snake game lab
+//adapted from snake game lab (Cell)
 
 /*
  * Represents a singular block on the playing grid
  */
 public class Cell {
 
-    public static final int CELL_PIXLES = 50;
+    public static final int CELL_PIXLES = 10;
 
-    private int cellX;
-    private int cellY;
+    private int column;
+    private int row;
 
-    public Cell(int x, int y) {
-        this.cellX = x;
-        this.cellY = y;
+    public Cell(int column, int row) {
+        this.column = column;
+        this.row = row;
     }
 
-    public int getCellX() {
-        return cellX;
+    public int getColumn() {
+        return column;
     }
 
-    public int getCellY() {
-        return cellY;
+    public int getRow() {
+        return row;
     }
 
 

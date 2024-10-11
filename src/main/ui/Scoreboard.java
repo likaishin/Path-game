@@ -1,5 +1,7 @@
 package ui;
 
+// adapted from snake game lab (ScorePanel)
+
 import java.awt.Dimension;
 
 import javax.swing.JLabel;

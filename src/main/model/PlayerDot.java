@@ -1,5 +1,7 @@
 package model;
 
+// adapted from snake game lab (Snake)
+
 import java.util.LinkedList;
 import java.util.List;
 
@@ -24,12 +26,12 @@ public class PlayerDot {
         this.dotColor = c;
     }
 
-    public int getDotX() {
-        return playerDot.getCellX(); 
+    public int getDotColumn() {
+        return playerDot.getColumn(); 
     }
 
-    public int getDotY() {
-        return playerDot.getCellY();
+    public int getDotRow() {
+        return playerDot.getRow();
     }
 
     public int getDotSize() {
@@ -40,6 +42,8 @@ public class PlayerDot {
         return trail;  
     }
 
+    // MODIFIES: this
+    // EFFECTS: changes the dot color 
     public void setColor(Color c) {
         this.dotColor = c;
     }
@@ -49,21 +53,31 @@ public class PlayerDot {
     }
 
     // MODIFIES: this
-    // EFFECTS: moves the player dot in left and adds previous location into trail
+    // EFFECTS: moves the player dot left and adds previous location into trail
     public void moveLeft() {
-        //stub
+        trail.add(new Cell(playerDot.getColumn(), playerDot.getRow()));
+        playerDot = new Cell(playerDot.getColumn() - 1, playerDot.getRow());
     }
 
+    // MODIFIES: this
+    // EFFECTS: moves the player dot right and adds previous location into trail
     public void moveRight() {
-
+        trail.add(new Cell(playerDot.getColumn(), playerDot.getRow()));
+        playerDot = new Cell(playerDot.getColumn() + 1, playerDot.getRow());
     }
 
+    // MODIFIES: this
+    // EFFECTS: moves the player dot up and adds previous location into trail
     public void moveUp() {
-
+        trail.add(new Cell(playerDot.getColumn(), playerDot.getRow()));
+        playerDot = new Cell(playerDot.getColumn(), playerDot.getRow() + 1);
     }
 
+    // MODIFIES: this
+    // EFFECTS: moves the player dot down and adds previous location into trail
     public void moveDown() {
-
+        trail.add(new Cell(playerDot.getColumn(), playerDot.getRow()));
+        playerDot = new Cell(playerDot.getColumn(), playerDot.getRow() - 1);
     }
 
 }

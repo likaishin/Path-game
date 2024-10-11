@@ -6,7 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class CellTest {
-    
+
     private Cell testCell;
     
     @BeforeEach
@@ -16,8 +16,8 @@ public class CellTest {
 
     @Test
     void testConstructor() {
-        assertEquals(10, testCell.getCellX());
-        assertEquals(5, testCell.getCellY());
+        assertEquals(10, testCell.getColumn());
+        assertEquals(5, testCell.getRow());
     }
 
 
