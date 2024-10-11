@@ -16,8 +16,6 @@ public class Score {
         this.level = 1;
     }
 
-
-    // REQUIRES: x > 0
     // MODIFIES: this
     // EFFECTS: increase the score by x
     public void increaseScore(int x) {

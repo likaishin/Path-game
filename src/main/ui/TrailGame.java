@@ -6,14 +6,9 @@ import model.Leaderboard;
 
 import java.util.Scanner;
 
-// import javax.swing.JFrame;
-
-// import java.awt.event.KeyAdapter;
-// import java.awt.event.KeyEvent;
-
 // adapted from TellerApp and SnakeApp
 
-//represents the trail game
+// represents the trail game
 
 public class TrailGame {
 
@@ -26,6 +21,7 @@ public class TrailGame {
     private Scanner input;
     private Scanner playerNameScanner;
 
+    // EFFECTS: runs the TrailGame application
     public TrailGame() {
         Boolean keepGoing = true;
         String command = null;
@@ -39,8 +35,8 @@ public class TrailGame {
 
         leaderboard = new Leaderboard();
 
-        while(keepGoing) {
-            init();
+        while (keepGoing) {
+            displayMenu();
             command = input.next();
             command = command.toLowerCase();
             if (command.equals("q")) {
@@ -51,9 +47,9 @@ public class TrailGame {
 
         }
 
-        // addKeyListener(new KeyHandler());
     }
-
+    // MODIFIES: this
+    // EFFECTS: proccess the user input
     public void processInput(String command) {
         if (command.equals("view")) {
             System.out.println(gameboard.getScore().getScore());
@@ -62,7 +58,8 @@ public class TrailGame {
             System.out.println("added score to leaderboard\n");
         } else if (command.equals("leaderboard")) {
             for (int i = 0; i < leaderboard.getSize(); i++) {
-                System.out.println(leaderboard.getScoreIndex(i).getPlayerName() + " : " + leaderboard.getScoreIndex(i).getScore());
+                String playName = leaderboard.getScoreIndex(i).getPlayerName();
+                System.out.println(playName + " : " + leaderboard.getScoreIndex(i).getScore());
             }
         } else if (command.equals("color")) {
             System.out.println("current color is: " + gameboard.getPlayerDot().getColor());
@@ -70,51 +67,25 @@ public class TrailGame {
             String change = input.next();
             if (change.equals("change")) {
                 System.out.println("please type in the RGB values for you color one by one in order of R,G,B");
-                int R = input.nextInt();
-                int G = input.nextInt();
-                int B = input.nextInt();
-                System.out.println(R);
-                gameboard.getPlayerDot().setColor(R, G, B);;
+                int r = input.nextInt();
+                int g = input.nextInt();
+                int b = input.nextInt();
+                gameboard.getPlayerDot().setColor(r, g, b);;
                 System.out.println("color has been changed");
             }
         }
     }
-
-    public void init() {
+    // EFFECTS: displays menu options to the user
+    public void displayMenu() {
         System.out.println("\nHere are the controls for the game:");
         System.out.println("\tview -> displays your score");
         System.out.println("\tadd -> adds your current score to the leaderboard");
         System.out.println("\tleaderboard -> displays the leaderboard");
-        System.out.println("\tcolor -> shows RGB values of current color and allows you to change the color of your dot");
+        System.out.print("\tcolor -> shows RGB values of current color ");
+        System.out.print("and allows you to change the color of your dot\n");
         System.out.println("\tq -> quits the application");
         input = new Scanner(System.in);
     }
-
-    // private class KeyHandler extends KeyAdapter {
-    //     @Override
-    //     public void keyPressed(KeyEvent e) {
-    //         switch (e.getKeyCode()) {
-    //             case KeyEvent.VK_LEFT:
-    //             case KeyEvent.VK_KP_LEFT:
-    //                 gameboard.getPlayerDot().moveLeft();
-    //                 break;
-    //             case KeyEvent.VK_RIGHT:
-    //             case KeyEvent.VK_KP_RIGHT:
-    //                 gameboard.getPlayerDot().moveRight();
-    //                 break;
-    //             case KeyEvent.VK_UP:
-    //             case KeyEvent.VK_KP_UP:
-    //                 gameboard.getPlayerDot().moveUp();
-    //                 break;
-    //             case KeyEvent.VK_DOWN:
-    //             case KeyEvent.VK_KP_DOWN:
-    //                 gameboard.getPlayerDot().moveDown();
-    //                 break;
-    //             default:
-    //                 break;
-    //         }
-    //     }
-    // }
 
 
 }

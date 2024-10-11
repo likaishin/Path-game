@@ -1,6 +1,7 @@
 package model;
 
 // adapted from snake game lab
+
 /*
  * Represents the grid on which the game is played of size BOARD_COL * BOARD_ROW
  */
@@ -25,9 +26,6 @@ public class GameBoard {
         return this.playerDot;
     }
 
-    public Boolean isOver() {
-        return (playerDot.getDotColumn() < 0);
-    }
 
     public Score getScore() {
         return this.score;

@@ -10,6 +10,7 @@ import java.awt.*;
 /*
  * A dot in the game grid meant to represent the player location in the grid
  */
+
 public class PlayerDot {
 
     public static final int DOT_STARTING_SIZE = 30;
@@ -45,7 +46,7 @@ public class PlayerDot {
     // MODIFIES: this
     // EFFECTS: changes the dot color to the according rgb values 
     public void setColor(int r, int g, int b) {
-        this.dotColor = new Color (r, g, b);
+        this.dotColor = new Color(r, g, b);
     }
 
     public Color getColor() {

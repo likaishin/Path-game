@@ -25,6 +25,7 @@ public class Leaderboard {
         leaderboard.add(s);
     }
 
+    // EFFECTS: returns the score at the given index
     public Score getScoreIndex(int x) {
         return leaderboard.get(x);
     }
