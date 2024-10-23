@@ -50,6 +50,7 @@ public class TrailGame {
     }
     // MODIFIES: this
     // EFFECTS: proccess the user input
+    
     public void processInput(String command) {
         if (command.equals("view")) {
             System.out.println(gameboard.getScore().getScore());
@@ -76,6 +77,7 @@ public class TrailGame {
         }
     }
     // EFFECTS: displays menu options to the user
+
     public void displayMenu() {
         System.out.println("\nHere are the controls for the game:");
         System.out.println("\tview -> displays your score");
