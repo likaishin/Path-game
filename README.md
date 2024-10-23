@@ -33,3 +33,5 @@ being very simple, it can be played over and over again, and the difficulty incr
 - As a user, I want to be able to view the leaderboard
 - As a user, I want to be able to be able to change the color of my dot
 - As a user, I want to be able to restart the game (create a new game)
+- As a user, I want to be able to save the current state of my game
+- As a user, I want to be able to load a save file 
