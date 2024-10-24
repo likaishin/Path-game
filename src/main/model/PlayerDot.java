@@ -5,6 +5,8 @@ package model;
 import java.util.LinkedList;
 import java.util.List;
 
+import org.json.JSONObject;
+
 import java.awt.*;
 
 /*
@@ -35,6 +37,14 @@ public class PlayerDot {
         return playerDot.getRow();
     }
 
+    public void setDotRow(int x) {
+        playerDot.setRow(x);
+    }
+
+    public void setDotColumn(int y) {
+        playerDot.setColumn(y);
+    }
+    
     public int getDotSize() {
         return size;  
     }
@@ -79,6 +89,14 @@ public class PlayerDot {
     public void moveDown() {
         trail.add(new Cell(playerDot.getColumn(), playerDot.getRow()));
         playerDot = new Cell(playerDot.getColumn(), playerDot.getRow() - 1);
+    }
+
+        // EFFECTS: returns this PlayerDot as a JSON object
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("row", playerDot.getRow());
+        json.put("column", playerDot.getColumn());
+        return json;
     }
 
 }

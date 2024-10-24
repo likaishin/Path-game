@@ -6,12 +6,16 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.util.LinkedList;
+import java.util.List;
+
 
 public class LeaderboardTest {
 
     private Leaderboard testLeaderboard;
     private Score playerOne;
     private Score playerTwo;
+
     @BeforeEach
     void runBefore() {
         testLeaderboard = new Leaderboard();
@@ -34,6 +38,10 @@ public class LeaderboardTest {
         testLeaderboard.addScore(playerTwo);
         assertEquals(2, testLeaderboard.getSize());
         assertEquals(playerTwo, testLeaderboard.getScoreIndex(1));
+        List<Score> correct = new LinkedList<Score>();
+        correct.add(playerOne);
+        correct.add(playerTwo);
+        assertEquals(correct, testLeaderboard.getScores());
     }
 
     @Test

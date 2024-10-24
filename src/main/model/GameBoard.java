@@ -26,6 +26,7 @@ public class GameBoard implements Writable{
     public GameBoard(String x) {
         this.playerDot = new PlayerDot(new Cell(GameBoard.BOARD_COL / 2, GameBoard.BOARD_ROW / 2), new Color(0,0,0));
         this.score = new Score(x);
+        this.playerName = x;
     }
 
     public PlayerDot getPlayerDot() {
@@ -43,7 +44,8 @@ public class GameBoard implements Writable{
        @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
-        json.put("name", playerName);
+        json.put("playerName", playerName);
+        json.put("playerDot", playerDot.toJson());
         return json;
     }
 }

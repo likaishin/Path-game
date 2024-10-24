@@ -54,6 +54,11 @@ public class JsonReader {
     private GameBoard parseGameBoard(JSONObject jsonObject) {
         String playerName = jsonObject.getString("playerName");
         GameBoard gameBoard = new GameBoard(playerName);
+        JSONObject playerDotJson = jsonObject.getJSONObject("playerDot");
+        int row = playerDotJson.getInt("row");
+        int column = playerDotJson.getInt("column");
+        gameBoard.getPlayerDot().setDotRow(row);
+        gameBoard.getPlayerDot().setDotColumn(column);
         return gameBoard;
     }
 
