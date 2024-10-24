@@ -26,24 +26,18 @@ public class JsonReader {
 
     // EFFECTS: reads GameBoard and Leaderboard from file and returns it;
     // throws IOException if an error occurs reading data from file
-    public Object[] read() throws IOException {
+    public GameBoard readGameBoard() throws IOException {
         String jsonData = readFile(source);
         JSONObject jsonObject = new JSONObject(jsonData);
-        GameBoard gameBoard = parseGameBoard(jsonObject.getJSONObject("gameBoard"));
-        Leaderboard leaderboard = parseLeaderboard(jsonObject.getJSONObject("leaderboard"));
-        Score playerScore = getScoreForPlayer(leaderboard, gameBoard.getPlayerName());
-        return new Object[] { gameBoard, leaderboard, playerScore };
+        return parseGameBoard(jsonObject);
     }
 
-   // EFFECTS: returns score of a specific player from leaderboard
-   private Score getScoreForPlayer(Leaderboard leaderboard, String playerName) {
-    for (Score score : leaderboard.getScores()) { 
-        if (score.getPlayerName().equals(playerName)) {
-            return score;
-            }
-        }
-        return null; 
+    public Leaderboard readLeaderboard() throws IOException {
+        String jsonData = readFile(source);
+        JSONObject jsonObject = new JSONObject(jsonData);
+        return parseLeaderboard(jsonObject);
     }
+    
 
     // EFFECTS: reads source file as string and returns it
     private String readFile(String source) throws IOException {

@@ -8,6 +8,7 @@ import persistence.JsonWriter;
 
 
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.Scanner;
 
 // adapted from TellerApp and SnakeApp
@@ -72,9 +73,9 @@ public class TrailGame {
         } else if (command.equals("save leaderboard")) {
             saveLeaderboard();
         } else if (command.equals("load gameboard")) {
-            
+            loadGameBoard();
         } else if (command.equals("load leaderboard")) {
-            
+            loadLeaderboard();
         }
     }
 
@@ -116,7 +117,7 @@ public class TrailGame {
     }
 
     // EFFECTS: saves the gameBoard and leaderboard to file
-    public void saveGameBoard() {
+    private void saveGameBoard() {
         try {
             jsonWriter.open();
             jsonWriter.write(gameboard);
@@ -127,7 +128,7 @@ public class TrailGame {
         }
     }
 
-    public void saveLeaderboard() {
+    private void saveLeaderboard() {
         try {
             jsonWriter.open();
             jsonWriter.writeLeaderboard(leaderboard);
@@ -135,6 +136,30 @@ public class TrailGame {
             System.out.println("Saved leaderboard to " + JSON_STORE);
         } catch (FileNotFoundException e) {
             System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads gameBoard from file
+    private void loadGameBoard() {
+        JsonReader gameBoardReader = new JsonReader("gameBoard.json");
+        try {
+            gameboard = gameBoardReader.readGameBoard();
+            System.out.println("Loaded gameboard from " + "gameboard.json");
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + "gameboard.json");
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads leaderboard from file
+    private void loadLeaderboard() {
+        JsonReader leaderboardReader = new JsonReader("leaderboard.json");
+        try {
+            leaderboard = leaderboardReader.readLeaderboard();
+            System.out.println("Loaded leadrboard from " + "leaderboard.json");
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + "leaderboard.json");
         }
     }
 
@@ -147,8 +172,10 @@ public class TrailGame {
         System.out.println("\tleaderboard -> displays the leaderboard");
         System.out.print("\tcolor -> shows RGB values of current color ");
         System.out.print("and allows you to change the color of your dot\n");
-        System.out.println("\ts -> saves your current game to file");
-        System.out.println("\tl -> loads previous game from file");
+        System.out.println("\tsave gameboard -> saves your current game to file");
+        System.out.println("\tsave leaderboard -> saves current leaderboard to file");
+        System.out.println("\tload leaderboard -> loads previous game from file");
+        System.out.println("\tload gameboard -> loads previous leaderboard from file");
         System.out.println("\tq -> quits the application");
         input = new Scanner(System.in);
     }
