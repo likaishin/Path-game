@@ -3,7 +3,11 @@ package ui;
 import model.Cell;
 import model.GameBoard;
 import model.Leaderboard;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
+
+import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 // adapted from TellerApp and SnakeApp
@@ -14,12 +18,15 @@ public class TrailGame {
 
     private static final int WIDTH = GameBoard.BOARD_COL * Cell.CELL_PIXLES;
     private static final int HEIGHT = GameBoard.BOARD_ROW * Cell.CELL_PIXLES;
+    private static final String JSON_STORE = "./data/workroom.json";
 
     private GameBoard gameboard;
     private Scoreboard scoreboard;
     private Leaderboard leaderboard;
     private Scanner input;
     private Scanner playerNameScanner;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
     // EFFECTS: runs the TrailGame application
     public TrailGame() {
@@ -53,29 +60,84 @@ public class TrailGame {
     
     public void processInput(String command) {
         if (command.equals("view")) {
-            System.out.println(gameboard.getScore().getScore());
+            showScore();
         } else if (command.equals("add")) {
-            leaderboard.addScore(gameboard.getScore());
-            System.out.println("added score to leaderboard\n");
+            addScore();
         } else if (command.equals("leaderboard")) {
-            for (int i = 0; i < leaderboard.getSize(); i++) {
-                String playName = leaderboard.getScoreIndex(i).getPlayerName();
-                System.out.println(playName + " : " + leaderboard.getScoreIndex(i).getScore());
-            }
+            showLeaderboard();
         } else if (command.equals("color")) {
-            System.out.println("current color is: " + gameboard.getPlayerDot().getColor());
-            System.out.println("type change if you want to change colors");
-            String change = input.next();
-            if (change.equals("change")) {
-                System.out.println("please type in the RGB values for you color one by one in order of R,G,B");
-                int r = input.nextInt();
-                int g = input.nextInt();
-                int b = input.nextInt();
-                gameboard.getPlayerDot().setColor(r, g, b);;
-                System.out.println("color has been changed");
-            }
+            colorSettings();
+        } else if (command.equals("save current gameboard")) {
+            saveGameBoard();
+        } else if (command.equals("save leaderboard")) {
+            saveLeaderboard();
+        } else if (command.equals("load gameboard")) {
+            
+        } else if (command.equals("load leaderboard")) {
+            
         }
     }
+
+    // EFFECTS: displays the player's current score
+    public void showScore() {
+        System.out.println(gameboard.getScore().getScore());
+    }
+
+    // MODIFIES: leaderboard
+    // EFFECTS: adds player score to leaderboard
+    public void addScore() {
+        leaderboard.addScore(gameboard.getScore());
+        System.out.println("added score to leaderboard\n");
+    }
+
+    // EFFECTS: displays the leaderboard in the format "playerName : score"
+    public void showLeaderboard() {
+        for (int i = 0; i < leaderboard.getSize(); i++) {
+            String playName = leaderboard.getScoreIndex(i).getPlayerName();
+            System.out.println(playName + " : " + leaderboard.getScoreIndex(i).getScore());
+        }
+    }
+
+    // MODIFIES: this, playerDot
+    // EFFECTS: displays current color and asks user whether they want to change colors,
+    // if they do then change the color of playerDot
+    public void colorSettings() {
+        System.out.println("current color is: " + gameboard.getPlayerDot().getColor());
+        System.out.println("type change if you want to change colors, otherwise type anything to return to menu");
+        String change = input.next();
+        if (change.equals("change")) {
+            System.out.println("please type in the RGB values for you color one by one in order of R,G,B");
+            int r = input.nextInt();
+            int g = input.nextInt();
+            int b = input.nextInt();
+            gameboard.getPlayerDot().setColor(r, g, b);;
+            System.out.println("color has been changed");
+        }
+    }
+
+    // EFFECTS: saves the gameBoard and leaderboard to file
+    public void saveGameBoard() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(gameboard);
+            jsonWriter.close();
+            System.out.println("Saved gameboard to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    public void saveLeaderboard() {
+        try {
+            jsonWriter.open();
+            jsonWriter.writeLeaderboard(leaderboard);
+            jsonWriter.close();
+            System.out.println("Saved leaderboard to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+
     // EFFECTS: displays menu options to the user
 
     public void displayMenu() {
@@ -85,6 +147,8 @@ public class TrailGame {
         System.out.println("\tleaderboard -> displays the leaderboard");
         System.out.print("\tcolor -> shows RGB values of current color ");
         System.out.print("and allows you to change the color of your dot\n");
+        System.out.println("\ts -> saves your current game to file");
+        System.out.println("\tl -> loads previous game from file");
         System.out.println("\tq -> quits the application");
         input = new Scanner(System.in);
     }

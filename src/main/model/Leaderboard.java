@@ -3,11 +3,17 @@ package model;
 import java.util.LinkedList;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+
+import persistence.Writable;
+
 /*
  * A list of scores meant to represent a leaderboard with player name and their score
  */
 
-public class Leaderboard {
+public class Leaderboard implements Writable{
 
     private List<Score> leaderboard;
 
@@ -41,4 +47,18 @@ public class Leaderboard {
         this.leaderboard = new LinkedList<Score>();
     }
 
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        JSONArray jsonScores = new JSONArray();  // Create a JSON array for the scores
+
+        // Convert each Score object to JSON and add it to the array
+        for (Score score : leaderboard) {
+            jsonScores.put(score.toJson());
+        }
+
+        // Add the scores array to the JSON object
+        json.put("scores", jsonScores);
+        return json;
+    }
 }

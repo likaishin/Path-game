@@ -1,5 +1,7 @@
 package persistence;
 import model.GameBoard;
+import model.Leaderboard;
+
 import org.json.JSONObject;
 
 // adapted from JsonSerializationDemo
@@ -25,9 +27,16 @@ public class JsonWriter {
     }
 
     // MODIFIES: this
-    // EFFECTS: writes JSON representation of workroom to file
+    // EFFECTS: writes JSON representation of gameboard to file
     public void write(GameBoard gb) {
         JSONObject json = gb.toJson();
+        saveToFile(json.toString(TAB));
+    }
+
+    // MODIFIES: this
+    // EFFECTS: writes JSON representation of leaderboard to its own file
+    public void writeLeaderboard(Leaderboard leaderboard) {
+        JSONObject json = leaderboard.toJson();
         saveToFile(json.toString(TAB));
     }
 

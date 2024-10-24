@@ -1,10 +1,14 @@
 package model;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 /*
  * The scoreo of the current game being played, also stores the player name
  */
 
-public class Score {
+public class Score implements Writable{
 
     private int score;
     private String playerName;
@@ -36,5 +40,13 @@ public class Score {
 
     public int getScore() {
         return score;
+    }
+
+    // EFFECTS: returns this Score as a JSON object
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", playerName);
+        json.put("points", score);
+        return json;
     }
 }
