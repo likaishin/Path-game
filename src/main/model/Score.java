@@ -8,7 +8,7 @@ import persistence.Writable;
  * The scoreo of the current game being played, also stores the player name
  */
 
-public class Score implements Writable{
+public class Score implements Writable {
 
     private int score;
     private String playerName;

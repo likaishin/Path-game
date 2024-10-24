@@ -13,7 +13,7 @@ import org.json.JSONObject;
 
 import persistence.Writable;
 
-public class GameBoard implements Writable{
+public class GameBoard implements Writable {
     public static final int BOARD_COL = 7;
     public static final int BOARD_ROW = 7;
 
@@ -41,7 +41,7 @@ public class GameBoard implements Writable{
         return this.playerName;
     }
 
-       @Override
+    @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("playerName", playerName);

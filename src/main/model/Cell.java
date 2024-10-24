@@ -26,7 +26,7 @@ public class Cell {
         return row;
     }
 
-    public void setRow(int x ) {
+    public void setRow(int x) {
         this.row =  x;
     }
 

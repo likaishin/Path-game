@@ -13,7 +13,7 @@ import persistence.Writable;
  * A list of scores meant to represent a leaderboard with player name and their score
  */
 
-public class Leaderboard implements Writable{
+public class Leaderboard implements Writable {
 
     private List<Score> leaderboard;
 
