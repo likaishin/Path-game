@@ -35,7 +35,7 @@ public class JsonWriter {
     }
 
     // MODIFIES: this
-    // EFFECTS: writes JSON representation of leaderboard to its own file
+    // EFFECTS: writes JSON representation of leaderboard to file
     public void writeLeaderboard(Leaderboard leaderboard) {
         JSONObject json = leaderboard.toJson();
         saveToFile(json.toString(TAB));
