@@ -50,14 +50,12 @@ public class Leaderboard implements Writable {
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
-        JSONArray jsonScores = new JSONArray();  // Create a JSON array for the scores
-
-        // Convert each Score object to JSON and add it to the array
+        JSONArray jsonScores = new JSONArray();
+        
         for (Score score : leaderboard) {
             jsonScores.put(score.toJson());
         }
 
-        // Add the scores array to the JSON object
         json.put("scores", jsonScores);
         return json;
     }

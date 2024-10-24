@@ -1,13 +1,10 @@
 package persistence;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import persistence.JsonReader;
-import persistence.JsonWriter;
 import model.GameBoard;
 import model.Leaderboard;
 import model.Score;
 import java.io.IOException;
-import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class JsonWriterTest {

@@ -44,7 +44,7 @@ public class PlayerDot {
     public void setDotColumn(int y) {
         playerDot.setColumn(y);
     }
-    
+
     public int getDotSize() {
         return size;  
     }
@@ -91,7 +91,7 @@ public class PlayerDot {
         playerDot = new Cell(playerDot.getColumn(), playerDot.getRow() - 1);
     }
 
-        // EFFECTS: returns this PlayerDot as a JSON object
+    // EFFECTS: returns this PlayerDot as a JSON object
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("row", playerDot.getRow());
