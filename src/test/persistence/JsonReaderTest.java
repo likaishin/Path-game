@@ -13,7 +13,7 @@ void testReaderNonExistentFile() {
         GameBoard gameboard = reader.readGameBoard();
         fail("IOException expected");
     } catch (IOException e) {
-        // Expected, pass the test
+        
     }
 }
 
