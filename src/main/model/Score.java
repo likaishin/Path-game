@@ -42,6 +42,10 @@ public class Score implements Writable {
         return score;
     }
 
+    public void setScore(int x) {
+        this.score = x;
+    }
+
     // EFFECTS: returns this Score as a JSON object
     public JSONObject toJson() {
         JSONObject json = new JSONObject();

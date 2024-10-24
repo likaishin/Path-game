@@ -37,12 +37,12 @@ public class PlayerDot {
         return playerDot.getRow();
     }
 
-    public void setDotRow(int x) {
-        playerDot.setRow(x);
+    public void setDotRow(int y) {
+        playerDot.setRow(y);
     }
 
-    public void setDotColumn(int y) {
-        playerDot.setColumn(y);
+    public void setDotColumn(int x) {
+        playerDot.setColumn(x);
     }
 
     public int getDotSize() {

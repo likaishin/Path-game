@@ -79,7 +79,9 @@ public class JsonReader {
     // EFFECTS: parses score from JSON object and adds it to leaderboard
     private void addScore(Leaderboard leaderboard, JSONObject jsonObject) {
         String name = jsonObject.getString("name");
+        int scoreValue = jsonObject.getInt("points");
         Score score = new Score(name);
+        score.setScore(scoreValue);
         leaderboard.addScore(score);
     }
 }

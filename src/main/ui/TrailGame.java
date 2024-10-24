@@ -19,21 +19,30 @@ public class TrailGame {
 
     private static final int WIDTH = GameBoard.BOARD_COL * Cell.CELL_PIXLES;
     private static final int HEIGHT = GameBoard.BOARD_ROW * Cell.CELL_PIXLES;
-    private static final String JSON_STORE = "./data/workroom.json";
+    private static final String JSON_STORE_GB = "./data/gameboard.json";
+    private static final String JSON_STORE_L = "./data/leaderboard.json";
 
     private GameBoard gameboard;
     private Scoreboard scoreboard;
     private Leaderboard leaderboard;
     private Scanner input;
     private Scanner playerNameScanner;
-    private JsonWriter jsonWriter;
-    private JsonReader jsonReader;
+    private JsonWriter gameboardWriter; 
+    private JsonWriter leaderboardWriter;
+    private JsonReader gameboardReader;
+    private JsonReader leaderboardReader;
+
 
     // EFFECTS: runs the TrailGame application
     public TrailGame() {
         Boolean keepGoing = true;
         String command = null;
     
+        gameboardWriter = new JsonWriter(JSON_STORE_GB);
+        gameboardReader = new JsonReader(JSON_STORE_GB);
+
+        leaderboardWriter = new JsonWriter(JSON_STORE_L);
+        leaderboardReader = new JsonReader(JSON_STORE_L);
 
         playerNameScanner = new Scanner(System.in);
         
@@ -68,13 +77,13 @@ public class TrailGame {
             showLeaderboard();
         } else if (command.equals("color")) {
             colorSettings();
-        } else if (command.equals("save current gameboard")) {
+        } else if (command.equals("sg")) {
             saveGameBoard();
-        } else if (command.equals("save leaderboard")) {
+        } else if (command.equals("sl")) {
             saveLeaderboard();
-        } else if (command.equals("load gameboard")) {
+        } else if (command.equals("lg")) {
             loadGameBoard();
-        } else if (command.equals("load leaderboard")) {
+        } else if (command.equals("ll")) {
             loadLeaderboard();
         }
     }
@@ -116,35 +125,36 @@ public class TrailGame {
         }
     }
 
-    // EFFECTS: saves the gameBoard and leaderboard to file
+    // EFFECTS: saves the gameboard to file
     private void saveGameBoard() {
         try {
-            jsonWriter.open();
-            jsonWriter.write(gameboard);
-            jsonWriter.close();
-            System.out.println("Saved gameboard to " + JSON_STORE);
+            gameboardWriter.open();
+            gameboardWriter.write(gameboard);
+            gameboardWriter.close();
+            System.out.println("Saved gameboard to " + JSON_STORE_GB);
         } catch (FileNotFoundException e) {
-            System.out.println("Unable to write to file: " + JSON_STORE);
+            System.out.println("Unable to write to file: " + JSON_STORE_GB);
         }
     }
 
+    // EFFECTS: saves the leaderboard to file
     private void saveLeaderboard() {
         try {
-            jsonWriter.open();
-            jsonWriter.writeLeaderboard(leaderboard);
-            jsonWriter.close();
-            System.out.println("Saved leaderboard to " + JSON_STORE);
+            leaderboardWriter.open();
+            leaderboardWriter.writeLeaderboard(leaderboard);
+            leaderboardWriter.close();
+            System.out.println("Saved leaderboard to " + JSON_STORE_L);
         } catch (FileNotFoundException e) {
-            System.out.println("Unable to write to file: " + JSON_STORE);
+            System.out.println("Unable to write to file: " + JSON_STORE_L);
         }
     }
 
     // MODIFIES: this
     // EFFECTS: loads gameBoard from file
     private void loadGameBoard() {
-        JsonReader gameBoardReader = new JsonReader("gameBoard.json");
+        JsonReader gameboardReader = new JsonReader(JSON_STORE_GB);
         try {
-            gameboard = gameBoardReader.readGameBoard();
+            gameboard = gameboardReader.readGameBoard();
             System.out.println("Loaded gameboard from " + "gameboard.json");
         } catch (IOException e) {
             System.out.println("Unable to read from file: " + "gameboard.json");
@@ -154,7 +164,7 @@ public class TrailGame {
     // MODIFIES: this
     // EFFECTS: loads leaderboard from file
     private void loadLeaderboard() {
-        JsonReader leaderboardReader = new JsonReader("leaderboard.json");
+        JsonReader leaderboardReader = new JsonReader(JSON_STORE_L);
         try {
             leaderboard = leaderboardReader.readLeaderboard();
             System.out.println("Loaded leadrboard from " + "leaderboard.json");
@@ -172,10 +182,10 @@ public class TrailGame {
         System.out.println("\tleaderboard -> displays the leaderboard");
         System.out.print("\tcolor -> shows RGB values of current color ");
         System.out.print("and allows you to change the color of your dot\n");
-        System.out.println("\tsave gameboard -> saves your current game to file");
-        System.out.println("\tsave leaderboard -> saves current leaderboard to file");
-        System.out.println("\tload leaderboard -> loads previous game from file");
-        System.out.println("\tload gameboard -> loads previous leaderboard from file");
+        System.out.println("\tsg -> saves your current game to file");
+        System.out.println("\tsl -> saves current leaderboard to file");
+        System.out.println("\tll -> loads previous game from file");
+        System.out.println("\tlg -> loads previous leaderboard from file");
         System.out.println("\tq -> quits the application");
         input = new Scanner(System.in);
     }
