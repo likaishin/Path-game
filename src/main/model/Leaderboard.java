@@ -30,6 +30,11 @@ public class Leaderboard {
         return leaderboard.get(x);
     }
 
+    // EFFECTS: returns leaderboard
+    public List<Score> getScores() {
+        return leaderboard;
+    }
+
     // MODIFIES: this
     // EFFECTS: resets the leaderboard making it an empty list of scores
     public void reset() {

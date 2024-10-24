@@ -19,7 +19,7 @@ public class GameBoard implements Writable{
 
     private PlayerDot playerDot;
     private Score score;
-    private String name;
+    private String playerName;
 
 
     // EFFECTS: playerDot is at the center of the screen
@@ -32,16 +32,18 @@ public class GameBoard implements Writable{
         return this.playerDot;
     }
 
-
     public Score getScore() {
         return this.score;
     }
 
+    public String getPlayerName() {
+        return this.playerName;
+    }
 
        @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
-        json.put("name", name);
+        json.put("name", playerName);
         return json;
     }
 }
