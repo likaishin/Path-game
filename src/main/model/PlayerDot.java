@@ -19,12 +19,10 @@ public class PlayerDot {
 
     private int size;
     private Cell playerDot;
-    private List<Cell> playerTrail;
     private Color dotColor;
 
     public PlayerDot(Cell dot, Color c) {
         this.playerDot = dot;
-        this.playerTrail = new LinkedList<Cell>();
         this.size = DOT_STARTING_SIZE;
         this.dotColor = c;
     }
@@ -49,10 +47,6 @@ public class PlayerDot {
         return size;  
     }
 
-    public List<Cell> getTrail() {
-        return playerTrail;  
-    }
-
     // MODIFIES: this
     // EFFECTS: changes the dot color to the according rgb values 
     public void setColor(int r, int g, int b) {
@@ -65,30 +59,46 @@ public class PlayerDot {
 
     // MODIFIES: this
     // EFFECTS: moves the player dot left and adds previous location into trail
-    public void moveLeft() {
-        playerTrail.add(new Cell(playerDot.getColumn(), playerDot.getRow()));
-        playerDot = new Cell(playerDot.getColumn() - 1, playerDot.getRow());
+    public void moveLeft(GameBoard board) {
+        int newCol = playerDot.getColumn() - 1;
+        int row = playerDot.getRow();
+        if (board.isWithinBounds(newCol, row)) {
+            board.addToPlayerTrail(new Cell(playerDot.getColumn(), row));
+            playerDot.setColumn(newCol);
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: moves the player dot right and adds previous location into trail
-    public void moveRight() {
-        playerTrail.add(new Cell(playerDot.getColumn(), playerDot.getRow()));
-        playerDot = new Cell(playerDot.getColumn() + 1, playerDot.getRow());
+    public void moveRight(GameBoard board) {
+        int newCol = playerDot.getColumn() + 1;
+        int row = playerDot.getRow();
+        if (board.isWithinBounds(newCol, row)) {
+            board.addToPlayerTrail(new Cell(playerDot.getColumn(), row));
+            playerDot.setColumn(newCol);
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: moves the player dot up and adds previous location into trail
-    public void moveUp() {
-        playerTrail.add(new Cell(playerDot.getColumn(), playerDot.getRow()));
-        playerDot = new Cell(playerDot.getColumn(), playerDot.getRow() + 1);
+    public void moveUp(GameBoard board) {
+        int newRow = playerDot.getRow() - 1;
+        int col = playerDot.getColumn();
+        if (board.isWithinBounds(col, newRow)) {
+            board.addToPlayerTrail(new Cell(col, playerDot.getRow()));
+            playerDot.setRow(newRow);
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: moves the player dot down and adds previous location into trail
-    public void moveDown() {
-        playerTrail.add(new Cell(playerDot.getColumn(), playerDot.getRow()));
-        playerDot = new Cell(playerDot.getColumn(), playerDot.getRow() - 1);
+    public void moveDown(GameBoard board) {
+        int newRow = playerDot.getRow() + 1;
+        int col = playerDot.getColumn();
+        if (board.isWithinBounds(col, newRow)) {
+            board.addToPlayerTrail(new Cell(col, playerDot.getRow()));
+            playerDot.setRow(newRow);
+        }
     }
 
     // EFFECTS: returns this PlayerDot as a JSON object

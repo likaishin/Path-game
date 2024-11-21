@@ -11,15 +11,17 @@ import org.junit.jupiter.api.Test;
 public class PlayerDotTest {
 
     private PlayerDot testPlayerDot;
+    private GameBoard testBoard;
 
     @BeforeEach
     void runBefore() {
-        testPlayerDot = new PlayerDot(new Cell(GameBoard.BOARD_COL / 2, GameBoard.BOARD_ROW / 2), new Color(0,0,0));
+        testPlayerDot = new PlayerDot(new Cell(3, 3), new Color(0,0,0));
+        testBoard = new GameBoard("Pam");
     }
 
     @Test
     void testConstructor() {
-        assertTrue(testPlayerDot.getTrail().isEmpty());
+        assertTrue(testBoard.getPlayerTrail().isEmpty());
         assertEquals(30, testPlayerDot.getDotSize());
         assertEquals(GameBoard.BOARD_COL / 2, testPlayerDot.getDotColumn());
         assertEquals(GameBoard.BOARD_ROW / 2, testPlayerDot.getDotRow());
@@ -34,57 +36,73 @@ public class PlayerDotTest {
 
     @Test
     void testMoveLeft() {
-        testPlayerDot.moveLeft();
+        testPlayerDot.moveLeft(testBoard);
         assertEquals((GameBoard.BOARD_COL / 2) - 1, testPlayerDot.getDotColumn());
-        assertEquals(1, testPlayerDot.getTrail().size());
-        assertEquals(GameBoard.BOARD_COL / 2, testPlayerDot.getTrail().get(0).getColumn());
-        assertEquals(GameBoard.BOARD_ROW / 2, testPlayerDot.getTrail().get(0).getRow());
-        testPlayerDot.moveLeft();
+        assertEquals(1, testBoard.getPlayerTrail().size());
+        assertEquals(GameBoard.BOARD_COL / 2, testBoard.getPlayerTrail().get(0).getColumn());
+        assertEquals(GameBoard.BOARD_ROW / 2, testBoard.getPlayerTrail().get(0).getRow());
+        testPlayerDot.moveLeft(testBoard);
         assertEquals((GameBoard.BOARD_COL / 2) - 2, testPlayerDot.getDotColumn());
-        assertEquals(2, testPlayerDot.getTrail().size());
-        assertEquals((GameBoard.BOARD_COL / 2) - 1, testPlayerDot.getTrail().get(1).getColumn());
-        assertEquals((GameBoard.BOARD_ROW / 2), testPlayerDot.getTrail().get(1).getRow());
+        assertEquals(2, testBoard.getPlayerTrail().size());
+        assertEquals((GameBoard.BOARD_COL / 2) - 1, testBoard.getPlayerTrail().get(1).getColumn());
+        assertEquals((GameBoard.BOARD_ROW / 2), testBoard.getPlayerTrail().get(1).getRow());
+        testPlayerDot.moveLeft(testBoard);
+        assertEquals(3, testBoard.getPlayerTrail().size());
+        testPlayerDot.moveLeft(testBoard);
+        assertEquals(3, testBoard.getPlayerTrail().size());
     }
 
     @Test
     void testMoveRight() {
-        testPlayerDot.moveRight();
+        testPlayerDot.moveRight(testBoard);
         assertEquals((GameBoard.BOARD_COL / 2) + 1, testPlayerDot.getDotColumn());
-        assertEquals(1, testPlayerDot.getTrail().size());
-        assertEquals(GameBoard.BOARD_COL / 2, testPlayerDot.getTrail().get(0).getColumn());
-        assertEquals(GameBoard.BOARD_ROW / 2, testPlayerDot.getTrail().get(0).getRow());
-        testPlayerDot.moveRight();
+        assertEquals(1, testBoard.getPlayerTrail().size());
+        assertEquals(GameBoard.BOARD_COL / 2, testBoard.getPlayerTrail().get(0).getColumn());
+        assertEquals(GameBoard.BOARD_ROW / 2, testBoard.getPlayerTrail().get(0).getRow());
+        testPlayerDot.moveRight(testBoard);
         assertEquals((GameBoard.BOARD_COL / 2) + 2, testPlayerDot.getDotColumn());
-        assertEquals(2, testPlayerDot.getTrail().size());
-        assertEquals((GameBoard.BOARD_COL / 2) + 1, testPlayerDot.getTrail().get(1).getColumn());
-        assertEquals((GameBoard.BOARD_ROW / 2), testPlayerDot.getTrail().get(1).getRow());
+        assertEquals(2, testBoard.getPlayerTrail().size());
+        assertEquals((GameBoard.BOARD_COL / 2) + 1, testBoard.getPlayerTrail().get(1).getColumn());
+        assertEquals((GameBoard.BOARD_ROW / 2), testBoard.getPlayerTrail().get(1).getRow());
+        testPlayerDot.moveRight(testBoard);
+        assertEquals(3, testBoard.getPlayerTrail().size());
+        testPlayerDot.moveRight(testBoard);
+        assertEquals(3, testBoard.getPlayerTrail().size());
     }
 
     @Test
     void testMoveUp() {
-        testPlayerDot.moveUp();
-        assertEquals((GameBoard.BOARD_ROW / 2) + 1, testPlayerDot.getDotRow());
-        assertEquals(1, testPlayerDot.getTrail().size());
-        assertEquals(GameBoard.BOARD_COL / 2, testPlayerDot.getTrail().get(0).getColumn());
-        assertEquals(GameBoard.BOARD_ROW / 2, testPlayerDot.getTrail().get(0).getRow());
-        testPlayerDot.moveUp();
-        assertEquals((GameBoard.BOARD_ROW / 2) + 2, testPlayerDot.getDotRow());
-        assertEquals(2, testPlayerDot.getTrail().size());
-        assertEquals((GameBoard.BOARD_COL / 2), testPlayerDot.getTrail().get(1).getColumn());
-        assertEquals((GameBoard.BOARD_ROW / 2) + 1, testPlayerDot.getTrail().get(1).getRow());
+        testPlayerDot.moveUp(testBoard);
+        assertEquals((GameBoard.BOARD_ROW / 2) - 1, testPlayerDot.getDotRow());
+        assertEquals(1, testBoard.getPlayerTrail().size());
+        assertEquals(GameBoard.BOARD_COL / 2, testBoard.getPlayerTrail().get(0).getColumn());
+        assertEquals(GameBoard.BOARD_ROW / 2, testBoard.getPlayerTrail().get(0).getRow());
+        testPlayerDot.moveUp(testBoard);
+        assertEquals((GameBoard.BOARD_ROW / 2) - 2, testPlayerDot.getDotRow());
+        assertEquals(2, testBoard.getPlayerTrail().size());
+        assertEquals((GameBoard.BOARD_COL / 2), testBoard.getPlayerTrail().get(1).getColumn());
+        assertEquals((GameBoard.BOARD_ROW / 2) - 1, testBoard.getPlayerTrail().get(1).getRow());
+        testPlayerDot.moveUp(testBoard);
+        assertEquals(3, testBoard.getPlayerTrail().size());
+        testPlayerDot.moveUp(testBoard);
+        assertEquals(3, testBoard.getPlayerTrail().size());
     }
 
     @Test
     void testMoveDown() {
-        testPlayerDot.moveDown();
-        assertEquals((GameBoard.BOARD_ROW / 2) - 1, testPlayerDot.getDotRow());
-        assertEquals(1, testPlayerDot.getTrail().size());
-        assertEquals(GameBoard.BOARD_COL / 2, testPlayerDot.getTrail().get(0).getColumn());
-        assertEquals(GameBoard.BOARD_ROW / 2, testPlayerDot.getTrail().get(0).getRow());
-        testPlayerDot.moveDown();
-        assertEquals((GameBoard.BOARD_ROW / 2) - 2, testPlayerDot.getDotRow());
-        assertEquals(2, testPlayerDot.getTrail().size());
-        assertEquals((GameBoard.BOARD_COL / 2), testPlayerDot.getTrail().get(1).getColumn());
-        assertEquals((GameBoard.BOARD_ROW / 2) - 1, testPlayerDot.getTrail().get(1).getRow());
+        testPlayerDot.moveDown(testBoard);
+        assertEquals((GameBoard.BOARD_ROW / 2) + 1, testPlayerDot.getDotRow());
+        assertEquals(1, testBoard.getPlayerTrail().size());
+        assertEquals(GameBoard.BOARD_COL / 2, testBoard.getPlayerTrail().get(0).getColumn());
+        assertEquals(GameBoard.BOARD_ROW / 2, testBoard.getPlayerTrail().get(0).getRow());
+        testPlayerDot.moveDown(testBoard);
+        assertEquals((GameBoard.BOARD_ROW / 2) + 2, testPlayerDot.getDotRow());
+        assertEquals(2, testBoard.getPlayerTrail().size());
+        assertEquals((GameBoard.BOARD_COL / 2), testBoard.getPlayerTrail().get(1).getColumn());
+        assertEquals((GameBoard.BOARD_ROW / 2) + 1, testBoard.getPlayerTrail().get(1).getRow());
+        testPlayerDot.moveDown(testBoard);
+        assertEquals(3, testBoard.getPlayerTrail().size());
+        testPlayerDot.moveDown(testBoard);
+        assertEquals(3, testBoard.getPlayerTrail().size());
     }
 }
