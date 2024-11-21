@@ -17,7 +17,6 @@ public class ScoreTest {
     void testConstructor() {
         assertEquals(0, testScore.getScore());
         assertEquals("Dwight", testScore.getPlayerName());
-        assertEquals(1, testScore.getLevel());
     }
 
     @Test
@@ -28,11 +27,4 @@ public class ScoreTest {
         assertEquals(15, testScore.getScore());
     }
 
-    @Test
-    void testIncreaseLevel() {
-        testScore.increaseLevel();
-        assertEquals(2, testScore.getLevel());
-        testScore.increaseLevel();
-        assertEquals(3, testScore.getLevel());
-    }
 }

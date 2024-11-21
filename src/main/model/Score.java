@@ -12,27 +12,19 @@ public class Score implements Writable {
 
     private int score;
     private String playerName;
-    private int level;
 
     public Score(String x) {
         this.score = 0;
         this.playerName = x;
-        this.level = 1;
     }
 
+    // REQUIRES: x > 0
     // MODIFIES: this
     // EFFECTS: increase the score by x
     public void increaseScore(int x) {
         this.score += x;
     }
 
-    public void increaseLevel() {
-        this.level++;
-    }
-
-    public int getLevel() {
-        return level;
-    }
 
     public String getPlayerName() {
         return playerName;
