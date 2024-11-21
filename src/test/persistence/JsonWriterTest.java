@@ -53,9 +53,9 @@ public class JsonWriterTest {
 
         assertEquals(2, readLeaderboard.getSize());
         assertEquals("Player1", readLeaderboard.getScoreIndex(0).getPlayerName());
-        assertEquals(0, readLeaderboard.getScoreIndex(0).getScore());
+        assertEquals(0, readLeaderboard.getScoreIndex(0).getScoreNum());
         assertEquals("Player2", readLeaderboard.getScoreIndex(1).getPlayerName());
-        assertEquals(0, readLeaderboard.getScoreIndex(1).getScore());
+        assertEquals(0, readLeaderboard.getScoreIndex(1).getScoreNum());
         } catch (IOException e) {
             fail("Exception should not have been thrown");
         }

@@ -90,7 +90,7 @@ public class TrailGame {
 
     // EFFECTS: displays the player's current score
     public void showScore() {
-        System.out.println(gameboard.getScore().getScore());
+        System.out.println(gameboard.getScore().getScoreNum());
     }
 
     // MODIFIES: leaderboard
@@ -104,7 +104,7 @@ public class TrailGame {
     public void showLeaderboard() {
         for (int i = 0; i < leaderboard.getSize(); i++) {
             String playName = leaderboard.getScoreIndex(i).getPlayerName();
-            System.out.println(playName + " : " + leaderboard.getScoreIndex(i).getScore());
+            System.out.println(playName + " : " + leaderboard.getScoreIndex(i).getScoreNum());
         }
     }
 

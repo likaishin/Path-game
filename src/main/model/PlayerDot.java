@@ -2,9 +2,6 @@ package model;
 
 // adapted from snake game lab (Snake)
 
-import java.util.LinkedList;
-import java.util.List;
-
 import org.json.JSONObject;
 
 import java.awt.*;

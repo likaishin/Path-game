@@ -15,16 +15,16 @@ public class ScoreTest {
 
     @Test
     void testConstructor() {
-        assertEquals(0, testScore.getScore());
+        assertEquals(0, testScore.getScoreNum());
         assertEquals("Dwight", testScore.getPlayerName());
     }
 
     @Test
     void testIncreaseScore() {
         testScore.increaseScore(10);
-        assertEquals(10, testScore.getScore());
+        assertEquals(10, testScore.getScoreNum());
         testScore.increaseScore(5);
-        assertEquals(15, testScore.getScore());
+        assertEquals(15, testScore.getScoreNum());
     }
 
 }

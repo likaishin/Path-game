@@ -30,7 +30,7 @@ public class Score implements Writable {
         return playerName;
     }
 
-    public int getScore() {
+    public int getScoreNum() {
         return score;
     }
 
