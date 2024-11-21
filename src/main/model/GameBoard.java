@@ -13,6 +13,10 @@ import org.json.JSONObject;
 
 import persistence.Writable;
 
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
+
 public class GameBoard implements Writable {
     public static final int BOARD_COL = 7;
     public static final int BOARD_ROW = 7;
@@ -20,6 +24,8 @@ public class GameBoard implements Writable {
     private PlayerDot playerDot;
     private Score score;
     private String playerName;
+    private List<Cell> genTrail;
+    private List<Cell> playerTrail;
 
 
     // EFFECTS: playerDot is at the center of the screen
@@ -39,6 +45,30 @@ public class GameBoard implements Writable {
 
     public String getPlayerName() {
         return this.playerName;
+    }
+    
+    public List<Cell> getGeneratedTrail() {
+        return genTrail;
+    }
+
+    public List<Cell> getPlayerTrail() {
+        return playerTrail;
+    }
+
+    public void addToPlayerTrail(Cell cell) {
+        playerTrail.add(cell);
+    }
+
+    public void clearGeneratedTrail() {
+        genTrail.clear();
+    }
+
+    public void clearPlayerTrail() {
+        playerTrail.clear();
+    }
+
+    public void setGeneratedTrail(List<Cell> trail) {
+        this.genTrail = trail;
     }
 
     @Override

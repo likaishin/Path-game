@@ -5,7 +5,7 @@ import org.json.JSONObject;
 import persistence.Writable;
 
 /*
- * The scoreo of the current game being played, also stores the player name
+ * The score of the current game being played, also stores the player name
  */
 
 public class Score implements Writable {

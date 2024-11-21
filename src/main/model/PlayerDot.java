@@ -19,12 +19,12 @@ public class PlayerDot {
 
     private int size;
     private Cell playerDot;
-    private List<Cell> trail;
+    private List<Cell> playerTrail;
     private Color dotColor;
 
     public PlayerDot(Cell dot, Color c) {
         this.playerDot = dot;
-        this.trail = new LinkedList<Cell>();
+        this.playerTrail = new LinkedList<Cell>();
         this.size = DOT_STARTING_SIZE;
         this.dotColor = c;
     }
@@ -50,7 +50,7 @@ public class PlayerDot {
     }
 
     public List<Cell> getTrail() {
-        return trail;  
+        return playerTrail;  
     }
 
     // MODIFIES: this
@@ -66,28 +66,28 @@ public class PlayerDot {
     // MODIFIES: this
     // EFFECTS: moves the player dot left and adds previous location into trail
     public void moveLeft() {
-        trail.add(new Cell(playerDot.getColumn(), playerDot.getRow()));
+        playerTrail.add(new Cell(playerDot.getColumn(), playerDot.getRow()));
         playerDot = new Cell(playerDot.getColumn() - 1, playerDot.getRow());
     }
 
     // MODIFIES: this
     // EFFECTS: moves the player dot right and adds previous location into trail
     public void moveRight() {
-        trail.add(new Cell(playerDot.getColumn(), playerDot.getRow()));
+        playerTrail.add(new Cell(playerDot.getColumn(), playerDot.getRow()));
         playerDot = new Cell(playerDot.getColumn() + 1, playerDot.getRow());
     }
 
     // MODIFIES: this
     // EFFECTS: moves the player dot up and adds previous location into trail
     public void moveUp() {
-        trail.add(new Cell(playerDot.getColumn(), playerDot.getRow()));
+        playerTrail.add(new Cell(playerDot.getColumn(), playerDot.getRow()));
         playerDot = new Cell(playerDot.getColumn(), playerDot.getRow() + 1);
     }
 
     // MODIFIES: this
     // EFFECTS: moves the player dot down and adds previous location into trail
     public void moveDown() {
-        trail.add(new Cell(playerDot.getColumn(), playerDot.getRow()));
+        playerTrail.add(new Cell(playerDot.getColumn(), playerDot.getRow()));
         playerDot = new Cell(playerDot.getColumn(), playerDot.getRow() - 1);
     }
 
