@@ -80,8 +80,50 @@ public class GameBoard implements Writable {
         return col >= 0 && col < BOARD_COL && row >= 0 && row < BOARD_ROW;
     }
 
-    public void generateRandomTrail(int size) {
+    public void generateRandomTrail(int length) {
+        clearGeneratedTrail();
+        List<Cell> newTrail = new ArrayList<>();
+        HashSet<Cell> visited = new HashSet<>();
+        Stack<Cell> pathStack = new Stack<>();
+    
+        Random random = new Random();
+        Cell current = new Cell(BOARD_COL / 2, BOARD_ROW / 2);
+        newTrail.add(current);
+        visited.add(current);
+        pathStack.push(current);
+    
+        while (newTrail.size() < length) {
+            List<Cell> possibleMoves = new ArrayList<>();
+            int col = current.getColumn();
+            int row = current.getRow();
+    
+            if (isWithinBounds(col, row - 1) && !visited.contains(new Cell(col, row - 1))) {
+                possibleMoves.add(new Cell(col, row - 1));
+            }
+            if (isWithinBounds(col, row + 1) && !visited.contains(new Cell(col, row + 1))) {
+                possibleMoves.add(new Cell(col, row + 1));
+            }
+            if (isWithinBounds(col - 1, row) && !visited.contains(new Cell(col - 1, row))) {
+                possibleMoves.add(new Cell(col - 1, row));
+            }
+            if (isWithinBounds(col + 1, row) && !visited.contains(new Cell(col + 1, row))) {
+                possibleMoves.add(new Cell(col + 1, row));
+            }
+    
+            if (possibleMoves.isEmpty()) {
+                pathStack.pop();
+                current = pathStack.peek();
+            } else {
+                Cell next = possibleMoves.get(random.nextInt(possibleMoves.size()));
+                newTrail.add(next);
+                visited.add(next);
+                pathStack.push(next);
+                current = next;
+                possibleMoves.clear();
+            }
+        }
 
+        setGeneratedTrail(newTrail);
     }
 
 
