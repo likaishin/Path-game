@@ -14,8 +14,11 @@ import org.json.JSONObject;
 import persistence.Writable;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Random;
+import java.util.Stack;
 
 public class GameBoard implements Writable {
     public static final int BOARD_COL = 7;
@@ -24,7 +27,7 @@ public class GameBoard implements Writable {
     private PlayerDot playerDot;
     private Score score;
     private String playerName;
-    private List<Cell> genTrail;
+    private List<Cell> generatedTrail;
     private List<Cell> playerTrail;
 
 
@@ -33,7 +36,7 @@ public class GameBoard implements Writable {
         this.playerDot = new PlayerDot(new Cell(GameBoard.BOARD_COL / 2, GameBoard.BOARD_ROW / 2), new Color(0,0,0));
         this.score = new Score(x);
         this.playerName = x;
-        this.genTrail = new ArrayList<>();
+        this.generatedTrail = new ArrayList<>();
         this.playerTrail = new ArrayList<>();
     }
 
@@ -50,7 +53,7 @@ public class GameBoard implements Writable {
     }
     
     public List<Cell> getGeneratedTrail() {
-        return genTrail;
+        return generatedTrail;
     }
 
     public List<Cell> getPlayerTrail() {
@@ -62,7 +65,7 @@ public class GameBoard implements Writable {
     }
 
     public void clearGeneratedTrail() {
-        genTrail.clear();
+        generatedTrail.clear();
     }
 
     public void clearPlayerTrail() {
@@ -70,12 +73,17 @@ public class GameBoard implements Writable {
     }
 
     public void setGeneratedTrail(List<Cell> trail) {
-        this.genTrail = trail;
+        this.generatedTrail = trail;
     }
 
     public boolean isWithinBounds(int col, int row) {
         return col >= 0 && col < BOARD_COL && row >= 0 && row < BOARD_ROW;
     }
+
+    public void generateRandomTrail(int size) {
+
+    }
+
 
     @Override
     public JSONObject toJson() {
