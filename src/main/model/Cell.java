@@ -34,5 +34,13 @@ public class Cell {
         this.column = y;
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+
+        Cell cell = (Cell) obj;
+        return column == cell.column && row == cell.row;
+    }
 
 }

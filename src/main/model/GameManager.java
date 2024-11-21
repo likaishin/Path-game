@@ -1,4 +1,7 @@
 package model;
+
+import java.util.List;
+
 /*
  * Manages the logic behind the progression of the game
  */
@@ -20,45 +23,72 @@ public class GameManager {
     // MODIFIES: this
     // EFFECTS: creates a new trail for the current level
     public void generateNewLevel() {
-        //stub
+        int pathLength = level + 2;
+        gameBoard.generateRandomTrail(pathLength);
     }
 
     // EFFECTS: checks whether player trail is the same as the generated trail
     public boolean isPlayerPathCorrect() {
-        return false; // stub
+        List<Cell> playerTrail = gameBoard.getPlayerTrail();
+        List<Cell> generatedTrail = gameBoard.getGeneratedTrail();
+
+        if (playerTrail.size() != generatedTrail.size()) {
+            return false;
+        }
+
+        for (int i = 0; i < playerTrail.size(); i++) {
+            if (!playerTrail.get(i).equals(generatedTrail.get(i))) {
+                return false;
+            }
+        }
+        return true;
+        
     }
 
     // MODIFIES: this
     // EFFECTS: advances the level if isPlayerPathCorrect() is true, otherwise end the game
     public void nextLevel() {
-        // stub
+        if (isPlayerPathCorrect()) {
+            int trailLength = gameBoard.getGeneratedTrail().size();
+            score.increaseScore(trailLength * level);
+            level++;
+            gameBoard.clearPlayerTrail(); 
+            generateNewLevel();
+        } else {
+            endGame();
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: ends the game
     public void endGame() {
-        // stub
+        gameState = false;
     }
 
     // MODIFIES: this
     // EFFECTS: resets the game
     public void resetGame() {
-        // stub
+        level = 1;
+        score.setScore(0);
+        gameState = true;
+        gameBoard.clearPlayerTrail();
+        gameBoard.clearGeneratedTrail();
+        generateNewLevel();
     }
 
     public Score getScore() {
-        return new Score("");
+        return score;
     }
 
     public int getLevel() {
-        return 0;
+        return level;
     }
 
-    public boolean getGameState() {
-        return false;
+    public boolean isGameActive() {
+        return gameState;
     }
 
     public GameBoard getGameBoard() {
-        return new GameBoard("");
+        return gameBoard;
     }
 }
