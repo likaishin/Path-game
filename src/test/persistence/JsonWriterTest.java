@@ -1,7 +1,7 @@
 package persistence;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import model.GameBoard;
+import model.GameManager;
 import model.Leaderboard;
 import model.Score;
 import java.io.IOException;
@@ -9,12 +9,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class JsonWriterTest {
 
-    private GameBoard gameboard;
+    private GameManager gameManager;
     private Leaderboard leaderboard;
 
     @BeforeEach
     void runBefore() {
-        gameboard = new GameBoard("Player1");
+        gameManager = new GameManager("Player1");
         leaderboard = new Leaderboard();
         leaderboard.addScore(new Score("Player1"));
         leaderboard.addScore(new Score("Player2"));
@@ -22,18 +22,18 @@ public class JsonWriterTest {
 
     @Test
     void testWriteGameboard() {
-    try {
-        JsonWriter writer = new JsonWriter("./data/testGameBoard.json");
-        writer.open();
-        writer.write(gameboard);
-        writer.close();
+        try {
+            JsonWriter writer = new JsonWriter("./data/testGameManager.json");
+            writer.open();
+            writer.write(gameManager);
+            writer.close();
 
-        JsonReader reader = new JsonReader("./data/testGameBoard.json");
-        GameBoard readGameBoard = reader.readGameBoard();
+            JsonReader reader = new JsonReader("./data/testGameManager.json");
+            GameManager readGameManager = reader.readGameManager();
 
-        assertEquals(gameboard.getPlayerName(), readGameBoard.getPlayerName());
-        assertEquals(gameboard.getPlayerDot().getDotRow(), readGameBoard.getPlayerDot().getDotRow());
-        assertEquals(gameboard.getPlayerDot().getDotColumn(), readGameBoard.getPlayerDot().getDotColumn());
+            assertEquals("Player1", readGameManager.getGameBoard().getPlayerName());
+            assertEquals(3, readGameManager.getGameBoard().getPlayerDot().getDotRow());
+            assertEquals(3, readGameManager.getGameBoard().getPlayerDot().getDotColumn());
 
         } catch (IOException e) {
             fail("Couldn't read from file");
@@ -43,21 +43,21 @@ public class JsonWriterTest {
     @Test
     void testWriteLeaderboard() {
         try {
-        JsonWriter writer = new JsonWriter("./data/testLeaderboard.json");
-        writer.open();
-        writer.writeLeaderboard(leaderboard);
-        writer.close();
+            JsonWriter writer = new JsonWriter("./data/testLeaderboard.json");
+            writer.open();
+            writer.writeLeaderboard(leaderboard);
+            writer.close();
 
-        JsonReader reader = new JsonReader("./data/testLeaderboard.json");
-        Leaderboard readLeaderboard = reader.readLeaderboard();
+            JsonReader reader = new JsonReader("./data/testLeaderboard.json");
+            Leaderboard readLeaderboard = reader.readLeaderboard();
 
-        assertEquals(2, readLeaderboard.getSize());
-        assertEquals("Player1", readLeaderboard.getScoreIndex(0).getPlayerName());
-        assertEquals(0, readLeaderboard.getScoreIndex(0).getScoreNum());
-        assertEquals("Player2", readLeaderboard.getScoreIndex(1).getPlayerName());
-        assertEquals(0, readLeaderboard.getScoreIndex(1).getScoreNum());
-        } catch (IOException e) {
-            fail("Exception should not have been thrown");
-        }
+            assertEquals(2, readLeaderboard.getSize());
+            assertEquals("Player1", readLeaderboard.getScoreIndex(0).getPlayerName());
+            assertEquals(0, readLeaderboard.getScoreIndex(0).getScoreNum());
+            assertEquals("Player2", readLeaderboard.getScoreIndex(1).getPlayerName());
+            assertEquals(0, readLeaderboard.getScoreIndex(1).getScoreNum());
+            } catch (IOException e) {
+                fail("Exception should not have been thrown");
+            }
     }
 }

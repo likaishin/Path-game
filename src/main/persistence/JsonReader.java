@@ -1,16 +1,23 @@
 package persistence;
 
+import model.Cell;
+
 // adapted from JsonSerializationDemo
 
 
 import model.GameBoard;
+import model.GameManager;
 import model.Leaderboard;
+import model.PlayerDot;
 import model.Score;
 
+import java.awt.Color;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.stream.Stream;
 
 import org.json.*;
@@ -24,12 +31,11 @@ public class JsonReader {
         this.source = source;
     }
 
-    // EFFECTS: reads GameBoard and Leaderboard from file and returns it;
-    // throws IOException if an error occurs reading data from file
-    public GameBoard readGameBoard() throws IOException {
+
+    public GameManager readGameManager() throws IOException {
         String jsonData = readFile(source);
         JSONObject jsonObject = new JSONObject(jsonData);
-        return parseGameBoard(jsonObject);
+        return parseGameManager(jsonObject);
     }
 
     public Leaderboard readLeaderboard() throws IOException {
@@ -50,16 +56,73 @@ public class JsonReader {
         return contentBuilder.toString();
     }
 
-    // EFFECTS: parses GameBoard from JSON object and returns it
+    // EFFECTS: parses gameManager from JSON object and returns it
+    public GameManager parseGameManager(JSONObject jsonObject) {
+        String playerName = jsonObject.getJSONObject("gameBoard").getString("playerName");
+        GameManager gameManager = new GameManager(playerName);
+        gameManager.setLevel(jsonObject.getInt("level"));
+        gameManager.setGameState(jsonObject.getBoolean("gameState"));
+        gameManager.setGameBoard(parseGameBoard(jsonObject.getJSONObject("gameBoard")));
+        gameManager.setScore(parseScore(jsonObject.getJSONObject("score")));
+    
+        return gameManager;
+    }
+
+    // EFFECTS: parses gameboard from JSON object and returns it
     private GameBoard parseGameBoard(JSONObject jsonObject) {
         String playerName = jsonObject.getString("playerName");
+        PlayerDot playerDot = parsePlayerDot(jsonObject.getJSONObject("playerDot"));
+        List<Cell> generatedTrail = parseTrail(jsonObject.getJSONArray("generatedTrail"));
+        List<Cell> playerTrail = parseTrail(jsonObject.getJSONArray("playerTrail"));
+
         GameBoard gameBoard = new GameBoard(playerName);
-        JSONObject playerDotJson = jsonObject.getJSONObject("playerDot");
-        int row = playerDotJson.getInt("row");
-        int column = playerDotJson.getInt("column");
-        gameBoard.getPlayerDot().setDotRow(row);
-        gameBoard.getPlayerDot().setDotColumn(column);
+        gameBoard.setPlayerDot(playerDot);
+        gameBoard.setGeneratedTrail(generatedTrail);
+        gameBoard.setPlayerTrail(playerTrail);
+
         return gameBoard;
+    }
+
+    // EFFECTS: parses score from JSON object and returns it
+    private Score parseScore(JSONObject jsonObject) {
+        String playerName = jsonObject.getString("name");
+        int scoreValue = jsonObject.getInt("points");
+    
+        Score score = new Score(playerName);
+        score.setScore(scoreValue);
+    
+        return score;
+    }
+
+    // EFFECTS: parses playerDot from JSON object and returns it
+    private PlayerDot parsePlayerDot(JSONObject jsonObject) {
+        Cell playerDotCell = parseCell(jsonObject.getJSONObject("playerDot"));
+        JSONObject colorJson = jsonObject.getJSONObject("dotColor");
+        Color dotColor = new Color(
+                colorJson.getInt("red"),
+                colorJson.getInt("green"),
+                colorJson.getInt("blue"));
+    
+        return new PlayerDot(playerDotCell, dotColor);
+    }
+
+    // EFFECTS: parses cell from JSON object and returns it 
+    private Cell parseCell(JSONObject jsonObject) {
+        int column = jsonObject.getInt("column");
+        int row = jsonObject.getInt("row");
+        return new Cell(column, row);
+    }
+
+    // EFFECTS: parses trail from JSONArray and returns it
+    private List<Cell> parseTrail(JSONArray jsonArray) {
+        List<Cell> trail = new ArrayList<>();
+
+        for (Object obj : jsonArray) {
+            JSONObject cellJson = (JSONObject) obj;
+            trail.add(parseCell(cellJson));
+        }
+
+        return trail;
     }
 
     // EFFECTS: parses leaderboard from JSON object and returns it

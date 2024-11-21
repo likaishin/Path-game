@@ -1,5 +1,7 @@
 package model;
 
+import org.json.JSONObject;
+
 //adapted from snake game lab (Cell)
 
 /*
@@ -36,11 +38,27 @@ public class Cell {
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        
 
         Cell cell = (Cell) obj;
         return column == cell.column && row == cell.row;
     }
 
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("column", column);
+        json.put("row", row);
+        return json;
+    }
+
+    public Cell(JSONObject json) {
+        this.column = json.getInt("column");
+        this.row = json.getInt("row");
+    }
 }

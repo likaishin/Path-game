@@ -9,6 +9,7 @@ package model;
 
 import java.awt.Color;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import persistence.Writable;
@@ -79,6 +80,14 @@ public class GameBoard implements Writable {
         return col >= 0 && col < BOARD_COL && row >= 0 && row < BOARD_ROW;
     }
 
+    public void setPlayerDot(PlayerDot pd) {
+        playerDot = pd;
+    }
+
+    public void setPlayerTrail(List<Cell> pt) {
+        playerTrail = pt;
+    }
+
     public void generateRandomTrail(int length) {
         clearGeneratedTrail();
         List<Cell> newTrail = new ArrayList<>();
@@ -108,7 +117,7 @@ public class GameBoard implements Writable {
             if (isWithinBounds(col + 1, row) && !visited.contains(new Cell(col + 1, row))) {
                 possibleMoves.add(new Cell(col + 1, row));
             }
-    
+
             if (possibleMoves.isEmpty()) {
                 pathStack.pop();
                 current = pathStack.peek();
@@ -126,11 +135,22 @@ public class GameBoard implements Writable {
     }
 
 
-    @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("playerName", playerName);
         json.put("playerDot", playerDot.toJson());
+        json.put("generatedTrail", trailToJson(generatedTrail));
+        json.put("playerTrail", trailToJson(playerTrail));
         return json;
     }
+
+    private JSONArray trailToJson(List<Cell> trail) {
+        JSONArray jsonArray = new JSONArray();
+        for (Cell cell : trail) {
+            jsonArray.put(cell.toJson());
+        }
+        return jsonArray;
+    }
+
+
 }

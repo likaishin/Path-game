@@ -1,6 +1,7 @@
 package persistence;
 
-import model.GameBoard;
+
+import model.GameManager;
 import model.Leaderboard;
 
 import org.json.JSONObject;
@@ -28,9 +29,9 @@ public class JsonWriter {
     }
 
     // MODIFIES: this
-    // EFFECTS: writes JSON representation of gameboard to file
-    public void write(GameBoard gb) {
-        JSONObject json = gb.toJson();
+    // EFFECTS: writes JSON representation of gamemanager to file
+    public void write(GameManager gm) {
+        JSONObject json = gm.toJson();
         saveToFile(json.toString(TAB));
     }
 

@@ -1,0 +1,38 @@
+{
+    "score": {
+        "name": "Player1",
+        "points": 0
+    },
+    "level": 1,
+    "gameBoard": {
+        "generatedTrail": [
+            {
+                "column": 3,
+                "row": 3
+            },
+            {
+                "column": 4,
+                "row": 3
+            },
+            {
+                "column": 3,
+                "row": 3
+            }
+        ],
+        "playerDot": {
+            "playerDot": {
+                "column": 3,
+                "row": 3
+            },
+            "size": 30,
+            "dotColor": {
+                "red": 0,
+                "green": 0,
+                "blue": 0
+            }
+        },
+        "playerName": "Player1",
+        "playerTrail": []
+    },
+    "gameState": true
+}

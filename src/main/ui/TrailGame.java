@@ -2,6 +2,7 @@ package ui;
 
 import model.Cell;
 import model.GameBoard;
+import model.GameManager;
 import model.Leaderboard;
 import persistence.JsonReader;
 import persistence.JsonWriter;
@@ -11,6 +12,8 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Scanner;
 
+import org.json.JSONObject;
+
 // adapted from TellerApp and SnakeApp
 
 // represents the trail game
@@ -19,17 +22,17 @@ public class TrailGame {
 
     private static final int WIDTH = GameBoard.BOARD_COL * Cell.CELL_PIXLES;
     private static final int HEIGHT = GameBoard.BOARD_ROW * Cell.CELL_PIXLES;
-    private static final String JSON_STORE_GB = "./data/gameboard.json";
+    private static final String JSON_STORE_GM = "./data/gameboard.json";
     private static final String JSON_STORE_L = "./data/leaderboard.json";
 
-    private GameBoard gameboard;
+    private GameManager gameManager;
     private Scoreboard scoreboard;
     private Leaderboard leaderboard;
     private Scanner input;
     private Scanner playerNameScanner;
-    private JsonWriter gameboardWriter; 
+    private JsonWriter gameManagerWriter; 
     private JsonWriter leaderboardWriter;
-    private JsonReader gameboardReader;
+    private JsonReader gameManagerReader;
     private JsonReader leaderboardReader;
 
 
@@ -38,8 +41,8 @@ public class TrailGame {
         Boolean keepGoing = true;
         String command = null;
     
-        gameboardWriter = new JsonWriter(JSON_STORE_GB);
-        gameboardReader = new JsonReader(JSON_STORE_GB);
+        gameManagerWriter = new JsonWriter(JSON_STORE_GM);
+        gameManagerReader = new JsonReader(JSON_STORE_GM);
 
         leaderboardWriter = new JsonWriter(JSON_STORE_L);
         leaderboardReader = new JsonReader(JSON_STORE_L);
@@ -48,7 +51,7 @@ public class TrailGame {
         
         System.out.print("Player Name (Please type enter after completion): ");
         String name = playerNameScanner.nextLine();
-        gameboard = new GameBoard(name);
+        gameManager = new GameManager(name);
 
         leaderboard = new Leaderboard();
 
@@ -78,11 +81,11 @@ public class TrailGame {
         } else if (command.equals("color")) {
             colorSettings();
         } else if (command.equals("sg")) {
-            saveGameBoard();
+            saveGameState();
         } else if (command.equals("sl")) {
             saveLeaderboard();
         } else if (command.equals("lg")) {
-            loadGameBoard();
+            loadGameState();
         } else if (command.equals("ll")) {
             loadLeaderboard();
         }
@@ -90,13 +93,13 @@ public class TrailGame {
 
     // EFFECTS: displays the player's current score
     public void showScore() {
-        System.out.println(gameboard.getScore().getScoreNum());
+        System.out.println(gameManager.getScore().getScoreNum());
     }
 
     // MODIFIES: leaderboard
     // EFFECTS: adds player score to leaderboard
     public void addScore() {
-        leaderboard.addScore(gameboard.getScore());
+        leaderboard.addScore(gameManager.getScore());
         System.out.println("added score to leaderboard\n");
     }
 
@@ -112,7 +115,7 @@ public class TrailGame {
     // EFFECTS: displays current color and asks user whether they want to change colors,
     // if they do then change the color of playerDot
     public void colorSettings() {
-        System.out.println("current color is: " + gameboard.getPlayerDot().getColor());
+        System.out.println("current color is: " + gameManager.getGameBoard().getPlayerDot().getColor());
         System.out.println("type change if you want to change colors, otherwise type anything to return to menu");
         String change = input.next();
         if (change.equals("change")) {
@@ -120,22 +123,23 @@ public class TrailGame {
             int r = input.nextInt();
             int g = input.nextInt();
             int b = input.nextInt();
-            gameboard.getPlayerDot().setColor(r, g, b);;
+            gameManager.getGameBoard().getPlayerDot().setColor(r, g, b);;
             System.out.println("color has been changed");
         }
     }
 
     // EFFECTS: saves the gameboard to file
-    private void saveGameBoard() {
+    private void saveGameState() {
         try {
-            gameboardWriter.open();
-            gameboardWriter.write(gameboard);
-            gameboardWriter.close();
-            System.out.println("Saved gameboard to " + JSON_STORE_GB);
-        } catch (FileNotFoundException e) {
-            System.out.println("Unable to write to file: " + JSON_STORE_GB);
+            gameManagerWriter.open();
+            gameManagerWriter.write(gameManager);
+            gameManagerWriter.close();
+            System.out.println("Saved game state to " + JSON_STORE_GM);
+        } catch (IOException e) {
+            System.out.println("Error saving game state: " + JSON_STORE_GM);
         }
     }
+    
 
     // EFFECTS: saves the leaderboard to file
     private void saveLeaderboard() {
@@ -151,15 +155,16 @@ public class TrailGame {
 
     // MODIFIES: this
     // EFFECTS: loads gameBoard from file
-    private void loadGameBoard() {
-        JsonReader gameboardReader = new JsonReader(JSON_STORE_GB);
+    private void loadGameState() {
+        JsonReader reader = new JsonReader("./data/gameState.json");
         try {
-            gameboard = gameboardReader.readGameBoard();
-            System.out.println("Loaded gameboard from " + "gameboard.json");
+            gameManager = reader.readGameManager();
+            System.out.println("Game state loaded from " + JSON_STORE_L);
         } catch (IOException e) {
-            System.out.println("Unable to read from file: " + "gameboard.json");
+            System.out.println("Unable to read from file: " + JSON_STORE_L);
         }
     }
+
 
     // MODIFIES: this
     // EFFECTS: loads leaderboard from file
@@ -184,8 +189,8 @@ public class TrailGame {
         System.out.print("and allows you to change the color of your dot\n");
         System.out.println("\tsg -> saves your current game to file");
         System.out.println("\tsl -> saves current leaderboard to file");
-        System.out.println("\tll -> loads previous game from file");
-        System.out.println("\tlg -> loads previous leaderboard from file");
+        System.out.println("\tlg -> loads previous game from file");
+        System.out.println("\tll -> loads previous leaderboard from file");
         System.out.println("\tq -> quits the application");
         input = new Scanner(System.in);
     }

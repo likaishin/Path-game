@@ -2,10 +2,15 @@ package model;
 
 import java.util.List;
 
+import org.json.JSONObject;
+
+
+import persistence.Writable;
+
 /*
  * Manages the logic behind the progression of the game
  */
-public class GameManager {
+public class GameManager implements Writable {
 
     private GameBoard gameBoard;
     private Score score;
@@ -84,6 +89,22 @@ public class GameManager {
         return level;
     }
 
+    public void setLevel(int gamelevel) {
+        level = gamelevel;
+    }
+
+    public void setGameState(boolean gamestate) {
+        gameState = gamestate;
+    }
+
+    public void setGameBoard(GameBoard gb) {
+        gameBoard = gb;
+    }
+
+    public void setScore(Score s) {
+        score = s;
+    }
+
     public boolean isGameActive() {
         return gameState;
     }
@@ -91,4 +112,16 @@ public class GameManager {
     public GameBoard getGameBoard() {
         return gameBoard;
     }
+
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("level", level);
+        json.put("gameState", gameState);
+        json.put("gameBoard", gameBoard.toJson());
+        json.put("score", score.toJson());
+        return json;
+    }
+    
+
+
 }

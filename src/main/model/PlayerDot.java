@@ -44,6 +44,10 @@ public class PlayerDot {
         return size;  
     }
 
+    public Cell getPlayerDotLocation() {
+        return playerDot;
+    }
+
     // MODIFIES: this
     // EFFECTS: changes the dot color to the according rgb values 
     public void setColor(int r, int g, int b) {
@@ -101,9 +105,15 @@ public class PlayerDot {
     // EFFECTS: returns this PlayerDot as a JSON object
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
-        json.put("row", playerDot.getRow());
-        json.put("column", playerDot.getColumn());
+        json.put("size", size);
+        json.put("playerDot", playerDot.toJson());
+        JSONObject colorJson = new JSONObject();
+        colorJson.put("red", dotColor.getRed());
+        colorJson.put("green", dotColor.getGreen());
+        colorJson.put("blue", dotColor.getBlue());
+        json.put("dotColor", colorJson);
         return json;
     }
+
 
 }

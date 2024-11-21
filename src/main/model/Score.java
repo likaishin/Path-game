@@ -45,4 +45,6 @@ public class Score implements Writable {
         json.put("points", score);
         return json;
     }
+
+
 }

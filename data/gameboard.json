@@ -1,7 +1,38 @@
 {
-    "playerDot": {
-        "column": 3,
-        "row": 3
+    "score": {
+        "name": "jones",
+        "points": 0
     },
-    "playerName": "joseph"
+    "level": 1,
+    "gameBoard": {
+        "generatedTrail": [
+            {
+                "column": 3,
+                "row": 3
+            },
+            {
+                "column": 4,
+                "row": 3
+            },
+            {
+                "column": 4,
+                "row": 4
+            }
+        ],
+        "playerDot": {
+            "playerDot": {
+                "column": 3,
+                "row": 3
+            },
+            "size": 30,
+            "dotColor": {
+                "red": 100,
+                "green": 100,
+                "blue": 100
+            }
+        },
+        "playerName": "jones",
+        "playerTrail": []
+    },
+    "gameState": true
 }
