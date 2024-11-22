@@ -98,7 +98,7 @@ public class GameManager implements Writable {
     }
 
     public void setLevel(int gamelevel) {
-        level = gamelevel;
+        this.level = gamelevel;
     }
 
     public void setGameState(boolean gamestate) {

@@ -1,5 +1,7 @@
 package model;
 
+import java.util.Objects;
+
 import org.json.JSONObject;
 
 //adapted from snake game lab (Cell)
@@ -37,17 +39,17 @@ public class Cell {
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        
+    public boolean equals(Object o) {
+        if (this == o) return true; // Check reference equality
+        if (o == null || getClass() != o.getClass()) return false; // Type check
+        Cell cell = (Cell) o;
+        return column == cell.column && row == cell.row; // Logical equality
+    }
 
-        Cell cell = (Cell) obj;
-        return column == cell.column && row == cell.row;
+    // Override hashCode to ensure consistent hashing
+    @Override
+    public int hashCode() {
+        return Objects.hash(column, row);
     }
 
     public JSONObject toJson() {

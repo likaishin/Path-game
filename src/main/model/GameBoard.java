@@ -31,7 +31,6 @@ public class GameBoard implements Writable {
     private List<Cell> playerTrail;
 
 
-    // EFFECTS: playerDot is at the center of the screen
     public GameBoard(String x) {
         this.playerDot = new PlayerDot(new Cell(GameBoard.BOARD_COL / 2, GameBoard.BOARD_ROW / 2), new Color(0,0,0));
         this.score = new Score(x);
@@ -89,50 +88,70 @@ public class GameBoard implements Writable {
     }
 
     public void generateRandomTrail(int length) {
-        clearGeneratedTrail();
+        clearGeneratedTrail(); // Clear any previous trail
         List<Cell> newTrail = new ArrayList<>();
         HashSet<Cell> visited = new HashSet<>();
         Stack<Cell> pathStack = new Stack<>();
-    
+        
         Random random = new Random();
-        Cell current = new Cell(BOARD_COL / 2, BOARD_ROW / 2);
-        newTrail.add(current);
-        visited.add(current);
-        pathStack.push(current);
-    
+        Cell start = new Cell(BOARD_COL / 2, BOARD_ROW / 2); // Start from the center
+        newTrail.add(start);
+        visited.add(start);
+        pathStack.push(start);
+        
         while (newTrail.size() < length) {
-            List<Cell> possibleMoves = new ArrayList<>();
-            int col = current.getColumn();
-            int row = current.getRow();
-    
-            if (isWithinBounds(col, row - 1) && !visited.contains(new Cell(col, row - 1))) {
-                possibleMoves.add(new Cell(col, row - 1));
-            }
-            if (isWithinBounds(col, row + 1) && !visited.contains(new Cell(col, row + 1))) {
-                possibleMoves.add(new Cell(col, row + 1));
-            }
-            if (isWithinBounds(col - 1, row) && !visited.contains(new Cell(col - 1, row))) {
-                possibleMoves.add(new Cell(col - 1, row));
-            }
-            if (isWithinBounds(col + 1, row) && !visited.contains(new Cell(col + 1, row))) {
-                possibleMoves.add(new Cell(col + 1, row));
-            }
-
+            List<Cell> possibleMoves = getValidMoves(pathStack.peek(), visited);
+            
             if (possibleMoves.isEmpty()) {
+                // Backtrack if no valid moves are available
                 pathStack.pop();
-                current = pathStack.peek();
+                if (pathStack.isEmpty()) {
+                    break; // Exit if there are no more cells to backtrack to
+                }
             } else {
+                // Choose a random valid move
                 Cell next = possibleMoves.get(random.nextInt(possibleMoves.size()));
                 newTrail.add(next);
                 visited.add(next);
                 pathStack.push(next);
-                current = next;
-                possibleMoves.clear();
             }
         }
-
+    
+        // Retry if the path is too short
+        if (newTrail.size() < length) {
+            System.out.println("Path generation failed, retrying...");
+            generateRandomTrail(length);
+            return;
+        }
+    
         setGeneratedTrail(newTrail);
+        System.out.println("Generated Trail: " + newTrail); // Debug statement
     }
+    
+    // EFFECTS: Returns a list of valid moves from the current cell
+    private List<Cell> getValidMoves(Cell current, HashSet<Cell> visited) {
+        List<Cell> moves = new ArrayList<>();
+        int col = current.getColumn();
+        int row = current.getRow();
+    
+        // Check all four directions for valid moves
+        if (isWithinBounds(col, row - 1) && !visited.contains(new Cell(col, row - 1))) {
+            moves.add(new Cell(col, row - 1));
+        }
+        if (isWithinBounds(col, row + 1) && !visited.contains(new Cell(col, row + 1))) {
+            moves.add(new Cell(col, row + 1));
+        }
+        if (isWithinBounds(col - 1, row) && !visited.contains(new Cell(col - 1, row))) {
+            moves.add(new Cell(col - 1, row));
+        }
+        if (isWithinBounds(col + 1, row) && !visited.contains(new Cell(col + 1, row))) {
+            moves.add(new Cell(col + 1, row));
+        }
+    
+        return moves;
+    }
+        
+
 
 
     public JSONObject toJson() {
