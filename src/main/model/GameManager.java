@@ -57,11 +57,19 @@ public class GameManager implements Writable {
             int trailLength = gameBoard.getGeneratedTrail().size();
             score.increaseScore(trailLength * level);
             level++;
-            gameBoard.clearPlayerTrail(); 
+            gameBoard.clearPlayerTrail();
+            resetPlayerPosition();
             generateNewLevel();
         } else {
             endGame();
         }
+    }
+
+    // MODIFIES: playerDot
+    // EFFECTS: resets the playerDot position back to the center of the board
+    public void resetPlayerPosition() {
+        gameBoard.getPlayerDot().setDotColumn(3);
+        gameBoard.getPlayerDot().setDotRow(3);
     }
 
     // MODIFIES: this
