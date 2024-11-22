@@ -15,11 +15,13 @@ public class GamePanel extends JPanel {
     private static final String GRID_IMAGE_PATH = "./resources/7x7 grid.png";
 
     private GameManager gameManager;
+    private GameFrame gameFrame;
     private Image gridImage;
 
-    public GamePanel(GameManager gameManager) {
+
+    public GamePanel(GameManager gameManager, GameFrame gameFrame) {
         this.gameManager = gameManager;
-    
+        this.gameFrame = gameFrame;
         setPreferredSize(new Dimension(700, 700));
         setFocusable(true);
         requestFocusInWindow();
@@ -62,6 +64,7 @@ public class GamePanel extends JPanel {
         gameManager.checkTrailLength();
         if (gameManager.isPlayerPathCorrect()) {
             gameManager.nextLevel();
+            gameFrame.updateInfoPanel();
         } else if (!gameManager.isGameActive()) {
             JOptionPane.showMessageDialog(this, "Game Over! You did not follow the trail.");
         }

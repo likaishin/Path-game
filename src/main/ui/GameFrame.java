@@ -18,7 +18,7 @@ public class GameFrame extends JFrame {
         setLayout(new BorderLayout());
 
         this.trailGame = trailGame;
-        gamePanel = new GamePanel(gameManager);
+        gamePanel = new GamePanel(gameManager, this);
         infoPanel = new InfoPanel(gameManager);
         leaderboardPanel = new LeaderboardPanel(trailGame.getLeaderboard(), gameManager, trailGame);
 
@@ -62,5 +62,12 @@ public class GameFrame extends JFrame {
 
     public LeaderboardPanel getLeaderboardPanel() {
         return leaderboardPanel;
+    }
+
+    // MODIFIES: infoPanel
+    // EFFECTS: updates infopanel 
+    public void updateInfoPanel() {
+        infoPanel.updateScore();
+        infoPanel.updateLevel();
     }
 }
