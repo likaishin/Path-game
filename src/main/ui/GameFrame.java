@@ -38,6 +38,7 @@ public class GameFrame extends JFrame {
             gameManager.resetGame();
             gamePanel.repaint();
             gamePanel.requestFocusInWindow();
+            updateInfoPanel();
             JOptionPane.showMessageDialog(this, "Game Restarted!");
         });
         menuBar.add(optionsMenu);

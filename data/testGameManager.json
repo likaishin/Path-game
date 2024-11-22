@@ -15,8 +15,8 @@
                 "row": 3
             },
             {
-                "column": 3,
-                "row": 3
+                "column": 2,
+                "row": 4
             }
         ],
         "playerDot": {
@@ -32,7 +32,10 @@
             }
         },
         "playerName": "Player1",
-        "playerTrail": []
+        "playerTrail": [{
+            "column": 3,
+            "row": 3
+        }]
     },
     "gameState": true
 }
