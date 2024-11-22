@@ -29,10 +29,10 @@ public class TrailGame {
     // EFFECTS: prompts the user for a name
     public String promptForName() {
         String playerName = JOptionPane.showInputDialog(
-            null,
-            "Enter your name:",
-            "Player Name",
-            JOptionPane.QUESTION_MESSAGE
+                null,
+                "Enter your name:",
+                "Player Name",
+                JOptionPane.QUESTION_MESSAGE
         );
 
         if (playerName == null || playerName.trim().isEmpty()) {
@@ -63,7 +63,7 @@ public class TrailGame {
             gameManagerWriter.open();
             gameManagerWriter.write(gameManager);
             gameManagerWriter.close();
-            JOptionPane.showMessageDialog(null, "Game state saved successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(null, "Game state saved", "Success", JOptionPane.INFORMATION_MESSAGE);
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Error saving game state!", "Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -73,7 +73,7 @@ public class TrailGame {
     public void loadGameState() {
         try {
             gameManager = gameManagerReader.readGameManager();
-            JOptionPane.showMessageDialog(null, "Game state loaded successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(null, "Game state loaded", "Success", JOptionPane.INFORMATION_MESSAGE);
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Error loading game state!", "Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -85,7 +85,7 @@ public class TrailGame {
             leaderboardWriter.open();
             leaderboardWriter.writeLeaderboard(leaderboard);
             leaderboardWriter.close();
-            JOptionPane.showMessageDialog(null, "Leaderboard saved successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(null, "Leaderboard saved", "Success", JOptionPane.INFORMATION_MESSAGE);
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Error saving leaderboard!", "Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -104,7 +104,7 @@ public class TrailGame {
                 }
             });
     
-            JOptionPane.showMessageDialog(null, "Leaderboard loaded successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(null, "Leaderboard loaded", "Success", JOptionPane.INFORMATION_MESSAGE);
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Error loading leaderboard!", "Error", JOptionPane.ERROR_MESSAGE);
         }

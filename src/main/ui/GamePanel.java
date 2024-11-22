@@ -23,13 +23,11 @@ public class GamePanel extends JPanel {
         setPreferredSize(new Dimension(700, 700)); // Adjust size to match the grid image dimensions
         setFocusable(true);
         requestFocusInWindow();
-
         try {
             gridImage = ImageIO.read(new File(GRID_IMAGE_PATH));
         } catch (IOException e) {
             e.printStackTrace();
         }
-
         addKeyListener(new java.awt.event.KeyAdapter() {
             @Override
             public void keyPressed(java.awt.event.KeyEvent e) {
@@ -39,6 +37,7 @@ public class GamePanel extends JPanel {
         });
     }
 
+    // EFFECTS: handles key inputs
     private void handleKeyPress(int keyCode) {
         switch (keyCode) {
             case KeyEvent.VK_UP:
@@ -57,7 +56,7 @@ public class GamePanel extends JPanel {
         if (gameManager.isPlayerPathCorrect()) {
             gameManager.nextLevel();
         } else if (!gameManager.isGameActive()) {
-            JOptionPane.showMessageDialog(this, "Game Over! You failed to follow the trail.");
+            JOptionPane.showMessageDialog(this, "Game Over! You did not follow the trail.");
         }
     }
     
@@ -65,20 +64,16 @@ public class GamePanel extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-
         if (gridImage != null) {
             g.drawImage(gridImage, 0, 0, getWidth(), getHeight(), this);
         }
-
         drawTrail(g, gameManager.getGameBoard().getGeneratedTrail(), Color.LIGHT_GRAY);
-
         drawTrail(g, gameManager.getGameBoard().getPlayerTrail(), Color.BLUE);
-
         drawPlayer(g);
     }
 
-
-    private void drawTrail(Graphics g, java.util.List<Cell> trail, Color color) {
+    // EFFECTS: draws the trail onto the gameboard
+    public void drawTrail(Graphics g, java.util.List<Cell> trail, Color color) {
         g.setColor(color);
         int cellWidth = getWidth() / GRID_SIZE;
         int cellHeight = getHeight() / GRID_SIZE;
@@ -106,7 +101,7 @@ public class GamePanel extends JPanel {
     }
     
     
-
+    // EFFECTS: draws the playerdot onto the gameboard
     private void drawPlayer(Graphics g) {
         g.setColor(Color.RED);
         int playerCol = gameManager.getGameBoard().getPlayerDot().getDotColumn();

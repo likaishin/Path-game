@@ -40,13 +40,16 @@ public class Cell {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true; // Check reference equality
-        if (o == null || getClass() != o.getClass()) return false; // Type check
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         Cell cell = (Cell) o;
-        return column == cell.column && row == cell.row; // Logical equality
+        return column == cell.column && row == cell.row;
     }
 
-    // Override hashCode to ensure consistent hashing
     @Override
     public int hashCode() {
         return Objects.hash(column, row);

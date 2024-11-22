@@ -15,7 +15,7 @@ public class JsonReaderTest {
             GameManager gameManager = reader.readGameManager();
             fail("IOException expected");
         } catch (IOException e) {
-            
+            // expected
         }
     }
 

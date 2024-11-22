@@ -56,7 +56,7 @@ public class LeaderboardPanel extends JPanel {
         JOptionPane.showMessageDialog(this, "Score added to leaderboard!", "Success", JOptionPane.INFORMATION_MESSAGE);
     }
 
-    
+    // EFFECTS: updates the leaderboard display
     public void updateLeaderboardDisplay() {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < leaderboard.getSize(); i++) {

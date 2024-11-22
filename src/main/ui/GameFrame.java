@@ -38,6 +38,7 @@ public class GameFrame extends JFrame {
         setVisible(true);
     }
 
+    // EFFECTS: shows the leaderboard
     public void showLeaderboard() {
         JFrame leaderboardFrame = new JFrame("Leaderboard");
         leaderboardFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
