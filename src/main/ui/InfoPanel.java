@@ -38,17 +38,23 @@ public class InfoPanel extends JPanel {
     public void updateScore() {
         int score = gameManager.getScore().getScoreNum();
         scoreLabel.setText("Score: " + score);
+        revalidate();
+        repaint();
     }
 
     // EFFECTS: Updates the level display
     public void updateLevel() {
         int level = gameManager.getLevel();
         levelLabel.setText("Level: " + level);
+        revalidate();
+        repaint();
     }
 
     // EFFECTS: Updates the message display
     public void updateMessage(String message) {
         messageLabel.setText(message);
+        revalidate();
+        repaint();
     }
 
     // EFFECTS: Updates the gameManager
@@ -56,6 +62,7 @@ public class InfoPanel extends JPanel {
         this.gameManager = gameManager;
         updateScore();
         updateLevel();
+        revalidate();
         repaint();
     }
 }

@@ -1,11 +1,13 @@
 package ui;
 
 import model.GameManager;
+import model.PlayerDot;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
 import java.io.IOException;
 
 public class GameFrame extends JFrame {
@@ -36,7 +38,7 @@ public class GameFrame extends JFrame {
     }
     
     private void initializeComponents() {
-        gamePanel = new GamePanel(gameManager, this);
+        gamePanel = new GamePanel(gameManager);
         infoPanel = new InfoPanel(gameManager);
         leaderboardPanel = new LeaderboardPanel(trailGame.getLeaderboard(), gameManager, trailGame);
     }
@@ -53,37 +55,36 @@ public class GameFrame extends JFrame {
         JMenuItem leaderboardItem = new JMenuItem("Leaderboard");
         leaderboardItem.addActionListener(e -> showLeaderboard());
         optionsMenu.add(leaderboardItem);
+        menuBar.add(optionsMenu);
     
-        JButton restartButton = new JButton("Restart Game");
-        restartButton.addActionListener(e -> {
+        menuBar.add(createButton("Restart Game", e -> {
             gameManager.resetGame();
             gamePanel.repaint();
             gamePanel.requestFocusInWindow();
+            gamePanel.resetTrailVisibility();
             updateInfoPanel();
             JOptionPane.showMessageDialog(this, "Game Restarted!");
-        });
+        }));
     
-        JButton saveGameButton = new JButton("Save Game");
-        saveGameButton.addActionListener(e -> saveGame());
+        menuBar.add(createButton("Save Game", e -> saveGame()));
+        menuBar.add(createButton("Load Game", e -> loadGame()));
+        menuBar.add(createButton("Change Color", e -> changeColor()));
     
-        JButton loadGameButton = new JButton("Load Game");
-        loadGameButton.addActionListener(e -> loadGame());
-
-        JButton changeColorButton = new JButton("Change Color");
-        changeColorButton.addActionListener(e -> changeColor());
-    
-        menuBar.add(optionsMenu);
-        menuBar.add(restartButton);
-        menuBar.add(saveGameButton);
-        menuBar.add(loadGameButton);
-        menuBar.add(changeColorButton);
         setJMenuBar(menuBar);
     }
     
+    private JButton createButton(String text, ActionListener actionListener) {
+        JButton button = new JButton(text);
+        button.addActionListener(actionListener);
+        return button;
+    }
+    
+    
     private void changeColor() {
-        Color newColor = JColorChooser.showDialog(this, "Choose Dot Color", gameManager.getGameBoard().getPlayerDot().getColor());
+        PlayerDot playerDot = gameManager.getGameBoard().getPlayerDot();
+        Color newColor = JColorChooser.showDialog(this, "Choose Dot Color", playerDot.getColor());
         if (newColor != null) {
-            gameManager.getGameBoard().getPlayerDot().setColor(newColor.getRed(), newColor.getGreen(), newColor.getBlue());
+            playerDot.setColor(newColor.getRed(), newColor.getGreen(), newColor.getBlue());
             gamePanel.repaint();
             gamePanel.requestFocusInWindow();
         }
