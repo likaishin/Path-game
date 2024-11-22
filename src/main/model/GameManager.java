@@ -93,6 +93,14 @@ public class GameManager implements Writable {
         generateNewLevel();
     }
 
+    // EFFECTS: checks whether the playertrail length is greater than generated trail length
+    public void checkTrailLength() {
+        if (gameBoard.getPlayerTrail().size() > gameBoard.getGeneratedTrail().size()) {
+            endGame();
+        }
+    }
+    
+
     public Score getScore() {
         return score;
     }

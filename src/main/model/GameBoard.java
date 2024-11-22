@@ -115,7 +115,6 @@ public class GameBoard implements Writable {
         List<Cell> moves = new ArrayList<>();
         int col = current.getColumn();
         int row = current.getRow();
-
         if (isWithinBounds(col, row - 1) && !visited.contains(new Cell(col, row - 1))) {
             moves.add(new Cell(col, row - 1)); // Up
         }
@@ -128,7 +127,6 @@ public class GameBoard implements Writable {
         if (isWithinBounds(col + 1, row) && !visited.contains(new Cell(col + 1, row))) {
             moves.add(new Cell(col + 1, row)); // Right
         }
-    
         return moves;
     }
     

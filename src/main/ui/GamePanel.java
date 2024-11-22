@@ -11,7 +11,7 @@ import java.io.File;
 import java.io.IOException;
 
 public class GamePanel extends JPanel {
-    private static final int GRID_SIZE = 7; // Number of rows and columns
+    private static final int GRID_SIZE = 7;
     private static final String GRID_IMAGE_PATH = "./resources/7x7 grid.png";
 
     private GameManager gameManager;
@@ -19,8 +19,8 @@ public class GamePanel extends JPanel {
 
     public GamePanel(GameManager gameManager) {
         this.gameManager = gameManager;
-
-        setPreferredSize(new Dimension(700, 700)); // Adjust size to match the grid image dimensions
+    
+        setPreferredSize(new Dimension(700, 700));
         setFocusable(true);
         requestFocusInWindow();
         try {
@@ -30,11 +30,17 @@ public class GamePanel extends JPanel {
         }
         addKeyListener(new java.awt.event.KeyAdapter() {
             @Override
-            public void keyPressed(java.awt.event.KeyEvent e) {
+            public void keyPressed(KeyEvent e) {
                 handleKeyPress(e.getKeyCode());
                 repaint();
             }
         });
+    }
+
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        requestFocusInWindow();
     }
 
     // EFFECTS: handles key inputs
@@ -53,6 +59,7 @@ public class GamePanel extends JPanel {
                 gameManager.getGameBoard().getPlayerDot().moveRight(gameManager.getGameBoard());
                 break;
         }
+        gameManager.checkTrailLength();
         if (gameManager.isPlayerPathCorrect()) {
             gameManager.nextLevel();
         } else if (!gameManager.isGameActive()) {

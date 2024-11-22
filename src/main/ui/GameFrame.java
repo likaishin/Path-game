@@ -14,11 +14,10 @@ public class GameFrame extends JFrame {
     public GameFrame(GameManager gameManager, TrailGame trailGame) {
         setTitle("Trail Game");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(800, 800); // Adjust based on your design
+        setSize(800, 800);
         setLayout(new BorderLayout());
 
         this.trailGame = trailGame;
-
         gamePanel = new GamePanel(gameManager);
         infoPanel = new InfoPanel(gameManager);
         leaderboardPanel = new LeaderboardPanel(trailGame.getLeaderboard(), gameManager, trailGame);
@@ -27,13 +26,26 @@ public class GameFrame extends JFrame {
         add(infoPanel, BorderLayout.SOUTH);
 
         JMenuBar menuBar = new JMenuBar();
-        JMenu menu = new JMenu("Options");
+
+        JMenu optionsMenu = new JMenu("Options");
         JMenuItem leaderboardItem = new JMenuItem("Leaderboard");
 
         leaderboardItem.addActionListener(e -> showLeaderboard());
-        menu.add(leaderboardItem);
-        menuBar.add(menu);
+        optionsMenu.add(leaderboardItem);
+
+        JButton restartButton = new JButton("Restart Game");
+        restartButton.addActionListener(e -> {
+            gameManager.resetGame();
+            gamePanel.repaint();
+            gamePanel.requestFocusInWindow();
+            JOptionPane.showMessageDialog(this, "Game Restarted!");
+        });
+        menuBar.add(optionsMenu);
+        menuBar.add(restartButton);
         setJMenuBar(menuBar);
+
+        gamePanel.setFocusable(true);
+        gamePanel.requestFocusInWindow();
 
         setVisible(true);
     }
