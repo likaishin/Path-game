@@ -37,3 +37,4 @@ being very simple, it can be played over and over again, and the difficulty incr
 - As a user, I want to be able to load the leaderboard save file
 - As a user, I want to able to save the current game
 - As a user, I want to able to load the saved game
+- As a user, I want to be able to filter the leaderboard by a specified name
