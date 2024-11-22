@@ -55,6 +55,7 @@ public class Cell {
         return Objects.hash(column, row);
     }
 
+    // EFFECTS: returns Cell as a JSON object
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("column", column);

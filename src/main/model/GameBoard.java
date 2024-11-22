@@ -58,14 +58,17 @@ public class GameBoard implements Writable {
         return playerTrail;
     }
 
+    // EFFECTS: adds given cell to the playerTrail
     public void addToPlayerTrail(Cell cell) {
         playerTrail.add(cell);
     }
 
+    // EFFECTS: clears generated trail
     public void clearGeneratedTrail() {
         generatedTrail.clear();
     }
 
+    // EFFECTS: clears player trail
     public void clearPlayerTrail() {
         playerTrail.clear();
     }
@@ -74,6 +77,7 @@ public class GameBoard implements Writable {
         this.generatedTrail = trail;
     }
 
+    // EFFECTS: checks whether the cell is within the bounds of the game
     public boolean isWithinBounds(int col, int row) {
         return col >= 0 && col < BOARD_COL && row >= 0 && row < BOARD_ROW;
     }
@@ -131,7 +135,7 @@ public class GameBoard implements Writable {
         return moves;
     }
     
-
+    // EFFECTS: returns GameBoard as a JSON object
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("playerName", playerName);
@@ -141,6 +145,7 @@ public class GameBoard implements Writable {
         return json;
     }
 
+    // EFFECTS: returns trail as a JSON object
     private JSONArray trailToJson(List<Cell> trail) {
         JSONArray jsonArray = new JSONArray();
         for (Cell cell : trail) {

@@ -133,6 +133,7 @@ public class GameManager implements Writable {
         return gameBoard;
     }
 
+    // EFFECTS: reuturns GameManager as a JSON object
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("level", level);

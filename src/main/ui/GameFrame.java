@@ -37,17 +37,20 @@ public class GameFrame extends JFrame {
         setVisible(true);
     }
     
+    // EFFECTS: Helper method for constuctor, initializes gamepanel, infopanel, and leaderboardpanel
     private void initializeComponents() {
         gamePanel = new GamePanel(gameManager);
         infoPanel = new InfoPanel(gameManager);
         leaderboardPanel = new LeaderboardPanel(trailGame.getLeaderboard(), gameManager, trailGame);
     }
     
+    // EFFECTS: helper method for constructor, adds infopanel and gamepanel onto screen
     private void addComponents() {
         add(gamePanel, BorderLayout.CENTER);
         add(infoPanel, BorderLayout.SOUTH);
     }
     
+    // EFFECTS: helper method for constructor, sets up the menu bar
     private void setupMenuBar() {
         JMenuBar menuBar = new JMenuBar();
     
@@ -73,13 +76,15 @@ public class GameFrame extends JFrame {
         setJMenuBar(menuBar);
     }
     
+    // EFFECTS: helper method for constructor, creates button with text and listener
     private JButton createButton(String text, ActionListener actionListener) {
         JButton button = new JButton(text);
         button.addActionListener(actionListener);
         return button;
     }
     
-    
+    // MODIFIES: playerDot
+    // EFFECTS: changes the playerDot color
     private void changeColor() {
         PlayerDot playerDot = gameManager.getGameBoard().getPlayerDot();
         Color newColor = JColorChooser.showDialog(this, "Choose Dot Color", playerDot.getColor());
@@ -90,7 +95,7 @@ public class GameFrame extends JFrame {
         }
     }
     
-    
+    // EFFECTS: saves the gamestate as a JSON object
     private void saveGame() {
         String saveFilePath = "./data/gameboard.json"; 
         JsonWriter writer = new JsonWriter(saveFilePath);
@@ -105,6 +110,7 @@ public class GameFrame extends JFrame {
         }
     }
 
+    // EFFECTS: loads the gamestate from gameboard.json
     private void loadGame() {
         String loadFilePath = "./data/gameboard.json";
         JsonReader reader = new JsonReader(loadFilePath);
