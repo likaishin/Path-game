@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class JsonReaderTest {
 
     @Test
-void testReaderNonExistentFile() {
+    void testReaderNonExistentFile() {
         JsonReader reader = new JsonReader("./data/noSuchFile.json");
         try {
             GameManager gameManager = reader.readGameManager();

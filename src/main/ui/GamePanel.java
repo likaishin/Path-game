@@ -1,0 +1,94 @@
+package ui;
+
+import model.Cell;
+import model.GameManager;
+
+import javax.imageio.ImageIO;
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.KeyEvent;
+import java.io.File;
+import java.io.IOException;
+
+public class GamePanel extends JPanel {
+    private static final int GRID_SIZE = 7; // Number of rows and columns
+    private static final String GRID_IMAGE_PATH = "./resources/7x7 grid.png";
+
+    private GameManager gameManager;
+    private Image gridImage;
+
+    public GamePanel(GameManager gameManager) {
+        this.gameManager = gameManager;
+
+        setPreferredSize(new Dimension(700, 700)); // Adjust size to match the grid image dimensions
+        setFocusable(true);
+        requestFocusInWindow();
+
+        try {
+            gridImage = ImageIO.read(new File(GRID_IMAGE_PATH));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        addKeyListener(new java.awt.event.KeyAdapter() {
+            @Override
+            public void keyPressed(java.awt.event.KeyEvent e) {
+                handleKeyPress(e.getKeyCode());
+                repaint();
+            }
+        });
+    }
+
+    private void handleKeyPress(int keyCode) {
+        switch (keyCode) {
+            case KeyEvent.VK_UP:
+                gameManager.getGameBoard().getPlayerDot().moveUp(gameManager.getGameBoard());
+                break;
+            case KeyEvent.VK_DOWN:
+                gameManager.getGameBoard().getPlayerDot().moveDown(gameManager.getGameBoard());
+                break;
+            case KeyEvent.VK_LEFT:
+                gameManager.getGameBoard().getPlayerDot().moveLeft(gameManager.getGameBoard());
+                break;
+            case KeyEvent.VK_RIGHT:
+                gameManager.getGameBoard().getPlayerDot().moveRight(gameManager.getGameBoard());
+                break;
+        }
+        if (gameManager.isPlayerPathCorrect()) {
+            gameManager.nextLevel();
+        } else if (!gameManager.isGameActive()) {
+            JOptionPane.showMessageDialog(this, "Game Over! You failed to follow the trail.");
+        }
+    }
+    
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+
+        if (gridImage != null) {
+            g.drawImage(gridImage, 0, 0, getWidth(), getHeight(), this);
+        }
+        drawTrail(g, gameManager.getGameBoard().getGeneratedTrail(), Color.LIGHT_GRAY);
+        drawTrail(g, gameManager.getGameBoard().getPlayerTrail(), Color.BLUE);
+        drawPlayer(g);
+    }
+
+    private void drawTrail(Graphics g, java.util.List<Cell> trail, Color color) {
+        g.setColor(color);
+        for (Cell cell : trail) {
+            int x = cell.getColumn() * (getWidth() / GRID_SIZE);
+            int y = cell.getRow() * (getHeight() / GRID_SIZE);
+            g.fillRect(x, y, getWidth() / GRID_SIZE, getHeight() / GRID_SIZE);
+        }
+    }
+
+    private void drawPlayer(Graphics g) {
+        g.setColor(Color.RED);
+        int playerCol = gameManager.getGameBoard().getPlayerDot().getDotColumn();
+        int playerRow = gameManager.getGameBoard().getPlayerDot().getDotRow();
+        int cellWidth = getWidth() / GRID_SIZE;
+        int cellHeight = getHeight() / GRID_SIZE;
+        g.fillOval(playerCol * cellWidth, playerRow * cellHeight, cellWidth, cellHeight);
+    }
+}
