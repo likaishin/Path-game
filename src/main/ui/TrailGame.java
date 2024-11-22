@@ -18,16 +18,34 @@ public class TrailGame {
     private JsonWriter leaderboardWriter;
     private JsonReader gameManagerReader;
     private JsonReader leaderboardReader;
+    private GameFrame gameFrame;
 
     public TrailGame() {
-        initializeGame();
+        String playerName = promptForName();
+        initializeGame(playerName);
         launchGUI();
     }
 
-    // EFFECTS: Initializes game data and JSON readers/writers
-    private void initializeGame() {
+    // EFFECTS: prompts the user for a name
+    public String promptForName() {
+        String playerName = JOptionPane.showInputDialog(
+            null,
+            "Enter your name:",
+            "Player Name",
+            JOptionPane.QUESTION_MESSAGE
+        );
+
+        if (playerName == null || playerName.trim().isEmpty()) {
+            playerName = "Player1";
+        }
+
+        return playerName.trim();
+    }
+
+    // EFFECTS: initializes the game
+    public void initializeGame(String playerName) {
         leaderboard = new Leaderboard();
-        gameManager = new GameManager("Player1"); // Default player name
+        gameManager = new GameManager(playerName);
         gameManagerWriter = new JsonWriter(JSON_STORE_GM);
         gameManagerReader = new JsonReader(JSON_STORE_GM);
         leaderboardWriter = new JsonWriter(JSON_STORE_L);
@@ -36,7 +54,7 @@ public class TrailGame {
 
     // EFFECTS: Launches the GUI (GameFrame)
     private void launchGUI() {
-        SwingUtilities.invokeLater(() -> new GameFrame(gameManager, this));
+        SwingUtilities.invokeLater(() -> gameFrame = new GameFrame(gameManager, this));
     }
 
     // EFFECTS: Saves the game state to file
@@ -73,22 +91,26 @@ public class TrailGame {
         }
     }
 
-    // EFFECTS: Loads the leaderboard from file
+    // EFFECTS: loads leaderboard from file
     public void loadLeaderboard() {
         try {
-            leaderboard = leaderboardReader.readLeaderboard();
+            Leaderboard loadedLeaderboard = leaderboardReader.readLeaderboard();
+            leaderboard = loadedLeaderboard; 
+
+            SwingUtilities.invokeLater(() -> {
+                if (gameFrame.getLeaderboardPanel() != null) {
+                    gameFrame.getLeaderboardPanel().setLeaderboard(leaderboard);
+                    gameFrame.getLeaderboardPanel().updateLeaderboardDisplay();
+                }
+            });
+    
             JOptionPane.showMessageDialog(null, "Leaderboard loaded successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Error loading leaderboard!", "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
+    
 
-    // Entry point for the game
-    public static void main(String[] args) {
-        new TrailGame();
-    }
-
-    // Getter for leaderboard
     public Leaderboard getLeaderboard() {
         return leaderboard;
     }

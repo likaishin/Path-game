@@ -42,7 +42,9 @@ public class LeaderboardPanel extends JPanel {
         updateLeaderboardDisplay();
     }
 
-    private void addScore() {
+    // MODIFIES: leadboard
+    // EFFECTS: adds the user's score onto the leaderboard
+    public void addScore() {
         String playerName = gameManager.getScore().getPlayerName();
         int scoreValue = gameManager.getScore().getScoreNum();
 
@@ -54,7 +56,8 @@ public class LeaderboardPanel extends JPanel {
         JOptionPane.showMessageDialog(this, "Score added to leaderboard!", "Success", JOptionPane.INFORMATION_MESSAGE);
     }
 
-    private void updateLeaderboardDisplay() {
+    
+    public void updateLeaderboardDisplay() {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < leaderboard.getSize(); i++) {
             Score score = leaderboard.getScoreIndex(i);
@@ -63,4 +66,7 @@ public class LeaderboardPanel extends JPanel {
         leaderboardArea.setText(sb.toString());
     }
 
+    public void setLeaderboard(Leaderboard leaderboard) {
+        this.leaderboard = leaderboard;
+    }
 }

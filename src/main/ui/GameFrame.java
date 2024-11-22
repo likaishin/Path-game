@@ -38,13 +38,16 @@ public class GameFrame extends JFrame {
         setVisible(true);
     }
 
-    private void showLeaderboard() {
-        // Open the leaderboard panel in a new window
+    public void showLeaderboard() {
         JFrame leaderboardFrame = new JFrame("Leaderboard");
         leaderboardFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         leaderboardFrame.add(leaderboardPanel);
         leaderboardFrame.pack();
         leaderboardFrame.setLocationRelativeTo(this);
         leaderboardFrame.setVisible(true);
+    }
+
+    public LeaderboardPanel getLeaderboardPanel() {
+        return leaderboardPanel;
     }
 }
