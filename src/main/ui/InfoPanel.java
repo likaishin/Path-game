@@ -50,4 +50,12 @@ public class InfoPanel extends JPanel {
     public void updateMessage(String message) {
         messageLabel.setText(message);
     }
+
+    // EFFECTS: Updates the gameManager
+    public void updateGameManager(GameManager gameManager) {
+        this.gameManager = gameManager;
+        updateScore();
+        updateLevel();
+        repaint();
+    }
 }

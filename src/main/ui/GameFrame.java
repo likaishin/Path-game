@@ -1,9 +1,12 @@
 package ui;
 
 import model.GameManager;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.IOException;
 
 public class GameFrame extends JFrame {
 
@@ -48,7 +51,6 @@ public class GameFrame extends JFrame {
     
         JMenu optionsMenu = new JMenu("Options");
         JMenuItem leaderboardItem = new JMenuItem("Leaderboard");
-    
         leaderboardItem.addActionListener(e -> showLeaderboard());
         optionsMenu.add(leaderboardItem);
     
@@ -61,10 +63,53 @@ public class GameFrame extends JFrame {
             JOptionPane.showMessageDialog(this, "Game Restarted!");
         });
     
+        JButton saveGameButton = new JButton("Save Game");
+        saveGameButton.addActionListener(e -> saveGame());
+    
+        JButton loadGameButton = new JButton("Load Game");
+        loadGameButton.addActionListener(e -> loadGame());
+    
         menuBar.add(optionsMenu);
         menuBar.add(restartButton);
+        menuBar.add(saveGameButton);
+        menuBar.add(loadGameButton);
         setJMenuBar(menuBar);
     }
+    
+    
+    private void saveGame() {
+        String saveFilePath = "./data/gameboard.json"; 
+        JsonWriter writer = new JsonWriter(saveFilePath);
+
+        try {
+            writer.open();
+            writer.write(gameManager);
+            writer.close();
+            JOptionPane.showMessageDialog(this, "Game Saved Successfully!");
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Error saving game: " + e.getMessage());
+        }
+    }
+
+    private void loadGame() {
+        String loadFilePath = "./data/gameboard.json";
+        JsonReader reader = new JsonReader(loadFilePath);
+    
+        try {
+            GameManager loadedGameManager = reader.readGameManager();
+            this.gameManager = loadedGameManager;
+            gamePanel.updateGameManager(gameManager);
+            infoPanel.updateGameManager(gameManager);
+            gamePanel.repaint();
+            updateInfoPanel();
+            gamePanel.requestFocusInWindow();
+            JOptionPane.showMessageDialog(this, "Game Loaded Successfully!");
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Error loading game: " + e.getMessage());
+        }
+    }
+    
+
 
     // EFFECTS: shows the leaderboard
     public void showLeaderboard() {

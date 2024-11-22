@@ -1,9 +1,9 @@
 {
     "score": {
-        "name": "jones",
-        "points": 0
+        "name": "p",
+        "points": 133
     },
-    "level": 1,
+    "level": 7,
     "gameBoard": {
         "generatedTrail": [
             {
@@ -11,12 +11,36 @@
                 "row": 3
             },
             {
-                "column": 4,
+                "column": 3,
+                "row": 2
+            },
+            {
+                "column": 2,
+                "row": 2
+            },
+            {
+                "column": 2,
                 "row": 3
+            },
+            {
+                "column": 2,
+                "row": 4
+            },
+            {
+                "column": 3,
+                "row": 4
             },
             {
                 "column": 4,
                 "row": 4
+            },
+            {
+                "column": 4,
+                "row": 5
+            },
+            {
+                "column": 5,
+                "row": 5
             }
         ],
         "playerDot": {
@@ -26,13 +50,16 @@
             },
             "size": 30,
             "dotColor": {
-                "red": 100,
-                "green": 100,
-                "blue": 100
+                "red": 0,
+                "green": 0,
+                "blue": 0
             }
         },
-        "playerName": "jones",
-        "playerTrail": []
+        "playerName": "p",
+        "playerTrail": [{
+            "column": 3,
+            "row": 3
+        }]
     },
     "gameState": true
 }

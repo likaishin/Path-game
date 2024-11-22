@@ -69,6 +69,11 @@ public class GamePanel extends JPanel {
             JOptionPane.showMessageDialog(this, "Game Over! You did not follow the trail.");
         }
     }
+
+    public void updateGameManager(GameManager gameManager) {
+        this.gameManager = gameManager;
+        repaint();
+    }
     
 
     @Override
