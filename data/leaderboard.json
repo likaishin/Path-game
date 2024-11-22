@@ -1,4 +1,18 @@
-{"scores": [{
-    "name": "po",
-    "points": 85
-}]}
+{"scores": [
+    {
+        "name": "po",
+        "points": 85
+    },
+    {
+        "name": "Player1",
+        "points": 0
+    },
+    {
+        "name": "Player1",
+        "points": 0
+    },
+    {
+        "name": "Player1",
+        "points": 0
+    }
+]}

@@ -31,13 +31,14 @@ public class JsonReader {
         this.source = source;
     }
 
-
+    // EFFECCTS: reads gamemanager from json
     public GameManager readGameManager() throws IOException {
         String jsonData = readFile(source);
         JSONObject jsonObject = new JSONObject(jsonData);
         return parseGameManager(jsonObject);
     }
 
+    // EFFECTS: reads leaderboard from json
     public Leaderboard readLeaderboard() throws IOException {
         String jsonData = readFile(source);
         JSONObject jsonObject = new JSONObject(jsonData);
