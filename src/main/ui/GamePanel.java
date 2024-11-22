@@ -69,19 +69,43 @@ public class GamePanel extends JPanel {
         if (gridImage != null) {
             g.drawImage(gridImage, 0, 0, getWidth(), getHeight(), this);
         }
+
         drawTrail(g, gameManager.getGameBoard().getGeneratedTrail(), Color.LIGHT_GRAY);
+
         drawTrail(g, gameManager.getGameBoard().getPlayerTrail(), Color.BLUE);
+
         drawPlayer(g);
     }
 
+
     private void drawTrail(Graphics g, java.util.List<Cell> trail, Color color) {
         g.setColor(color);
-        for (Cell cell : trail) {
-            int x = cell.getColumn() * (getWidth() / GRID_SIZE);
-            int y = cell.getRow() * (getHeight() / GRID_SIZE);
-            g.fillRect(x, y, getWidth() / GRID_SIZE, getHeight() / GRID_SIZE);
+        int cellWidth = getWidth() / GRID_SIZE;
+        int cellHeight = getHeight() / GRID_SIZE;
+    
+        g.setFont(new Font("Arial", Font.BOLD, cellWidth / 2));
+    
+        for (int i = 0; i < trail.size(); i++) {
+            Cell cell = trail.get(i);
+            int x = cell.getColumn() * cellWidth;
+            int y = cell.getRow() * cellHeight;
+    
+            g.fillRect(x, y, cellWidth, cellHeight);
+            g.setColor(Color.BLACK);
+            String stepNumber = String.valueOf(i + 1);
+
+            FontMetrics fm = g.getFontMetrics();
+            int textWidth = fm.stringWidth(stepNumber);
+            int textHeight = fm.getAscent();
+            int textX = x + (cellWidth - textWidth) / 2;
+            int textY = y + (cellHeight + textHeight) / 2 - fm.getDescent();
+    
+            g.drawString(stepNumber, textX, textY);
+            g.setColor(color);
         }
     }
+    
+    
 
     private void drawPlayer(Graphics g) {
         g.setColor(Color.RED);

@@ -34,19 +34,19 @@ public class InfoPanel extends JPanel {
         messageLabel.setFont(font);
     }
 
-    // Updates the score display
+    // EFFECTS: Updates the score display
     public void updateScore() {
         int score = gameManager.getScore().getScoreNum();
         scoreLabel.setText("Score: " + score);
     }
 
-    // Updates the level display
+    // EFFECTS: Updates the level display
     public void updateLevel() {
         int level = gameManager.getLevel();
         levelLabel.setText("Level: " + level);
     }
 
-    // Updates the message display
+    // EFFECTS: Updates the message display
     public void updateMessage(String message) {
         messageLabel.setText(message);
     }

@@ -29,6 +29,8 @@ public class GameManager implements Writable {
     // EFFECTS: creates a new trail for the current level
     public void generateNewLevel() {
         int pathLength = level + 2;
+        gameBoard.clearPlayerTrail();
+        resetPlayerPosition();
         gameBoard.generateRandomTrail(pathLength);
     }
 
@@ -70,6 +72,7 @@ public class GameManager implements Writable {
     public void resetPlayerPosition() {
         gameBoard.getPlayerDot().setDotColumn(3);
         gameBoard.getPlayerDot().setDotRow(3);
+        gameBoard.addToPlayerTrail(new Cell(3, 3));
     }
 
     // MODIFIES: this
@@ -86,6 +89,7 @@ public class GameManager implements Writable {
         gameState = true;
         gameBoard.clearPlayerTrail();
         gameBoard.clearGeneratedTrail();
+        resetPlayerPosition();
         generateNewLevel();
     }
 

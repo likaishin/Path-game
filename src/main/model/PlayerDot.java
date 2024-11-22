@@ -59,48 +59,49 @@ public class PlayerDot {
     }
 
     // MODIFIES: this
-    // EFFECTS: moves the player dot left and adds previous location into trail
+    // EFFECTS: moves the player dot left and adds current location into the trail
     public void moveLeft(GameBoard board) {
         int newCol = playerDot.getColumn() - 1;
         int row = playerDot.getRow();
         if (board.isWithinBounds(newCol, row)) {
-            board.addToPlayerTrail(new Cell(playerDot.getColumn(), row));
+            board.addToPlayerTrail(new Cell(newCol, row));
             playerDot.setColumn(newCol);
         }
     }
 
     // MODIFIES: this
-    // EFFECTS: moves the player dot right and adds previous location into trail
+    // EFFECTS: moves the player dot right and adds current location into the trail
     public void moveRight(GameBoard board) {
         int newCol = playerDot.getColumn() + 1;
         int row = playerDot.getRow();
         if (board.isWithinBounds(newCol, row)) {
-            board.addToPlayerTrail(new Cell(playerDot.getColumn(), row));
+            board.addToPlayerTrail(new Cell(newCol, row));
             playerDot.setColumn(newCol);
         }
     }
 
     // MODIFIES: this
-    // EFFECTS: moves the player dot up and adds previous location into trail
+    // EFFECTS: moves the player dot up and adds current location into the trail
     public void moveUp(GameBoard board) {
         int newRow = playerDot.getRow() - 1;
         int col = playerDot.getColumn();
         if (board.isWithinBounds(col, newRow)) {
-            board.addToPlayerTrail(new Cell(col, playerDot.getRow()));
+            board.addToPlayerTrail(new Cell(col, newRow));
             playerDot.setRow(newRow);
         }
     }
 
     // MODIFIES: this
-    // EFFECTS: moves the player dot down and adds previous location into trail
+    // EFFECTS: moves the player dot down and adds current location into the trail
     public void moveDown(GameBoard board) {
         int newRow = playerDot.getRow() + 1;
         int col = playerDot.getColumn();
         if (board.isWithinBounds(col, newRow)) {
-            board.addToPlayerTrail(new Cell(col, playerDot.getRow()));
+            board.addToPlayerTrail(new Cell(col, newRow));
             playerDot.setRow(newRow);
         }
     }
+
 
     // EFFECTS: returns this PlayerDot as a JSON object
     public JSONObject toJson() {
