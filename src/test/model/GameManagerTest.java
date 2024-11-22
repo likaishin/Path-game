@@ -47,7 +47,7 @@ public class GameManagerTest {
         testGameManager.getGameBoard().setGeneratedTrail(Arrays.asList(
             new Cell(3, 3), new Cell(3, 4), new Cell(3, 5)));
         testGameManager.getGameBoard().getPlayerTrail().addAll(Arrays.asList(
-            new Cell(3, 3), new Cell(3, 4), new Cell(4, 5)));
+            new Cell(3, 4), new Cell(4, 5)));
         assertFalse(testGameManager.isPlayerPathCorrect());
     }
 
@@ -57,6 +57,7 @@ public class GameManagerTest {
             new Cell(3, 3), new Cell(3, 4), new Cell(3, 5))));
         testGameManager.getGameBoard().getPlayerTrail().addAll(new ArrayList<>(Arrays.asList(
             new Cell(3, 4), new Cell(3, 5))));
+            testGameManager.checkTrailLength();
         testGameManager.nextLevel();
         assertEquals(2, testGameManager.getLevel());
         assertTrue(testGameManager.isGameActive());
@@ -86,5 +87,15 @@ public class GameManagerTest {
         assertEquals(1, testGameManager.getLevel());
         assertTrue(testGameManager.isGameActive());
         assertEquals(0, testGameManager.getScore().getScoreNum());
+    }
+
+    @Test
+    void testCheckTrailLength() {
+        testGameManager.getGameBoard().setGeneratedTrail(new ArrayList<>(Arrays.asList(
+            new Cell(3, 3), new Cell(3, 4), new Cell(3, 5))));
+        testGameManager.getGameBoard().getPlayerTrail().addAll(new ArrayList<>(Arrays.asList(
+            new Cell(3, 4), new Cell(3, 5), new Cell(3,6))));
+            testGameManager.checkTrailLength();
+            assertFalse(testGameManager.isGameActive());
     }
 }

@@ -86,6 +86,7 @@ public class GameBoard implements Writable {
         playerTrail = pt;
     }
 
+    // EFFECTS: generates a random valid trail
     public void generateRandomTrail(int length) {
         clearGeneratedTrail();
         List<Cell> newTrail = new ArrayList<>();
@@ -116,23 +117,20 @@ public class GameBoard implements Writable {
         int col = current.getColumn();
         int row = current.getRow();
         if (isWithinBounds(col, row - 1) && !visited.contains(new Cell(col, row - 1))) {
-            moves.add(new Cell(col, row - 1)); // Up
+            moves.add(new Cell(col, row - 1));
         }
         if (isWithinBounds(col, row + 1) && !visited.contains(new Cell(col, row + 1))) {
-            moves.add(new Cell(col, row + 1)); // Down
+            moves.add(new Cell(col, row + 1));
         }
         if (isWithinBounds(col - 1, row) && !visited.contains(new Cell(col - 1, row))) {
-            moves.add(new Cell(col - 1, row)); // Left
+            moves.add(new Cell(col - 1, row));
         }
         if (isWithinBounds(col + 1, row) && !visited.contains(new Cell(col + 1, row))) {
-            moves.add(new Cell(col + 1, row)); // Right
+            moves.add(new Cell(col + 1, row));
         }
         return moves;
     }
     
-        
-
-
 
     public JSONObject toJson() {
         JSONObject json = new JSONObject();

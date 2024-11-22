@@ -34,6 +34,8 @@ public class GameBoardTest {
         assertFalse(testGameBoard.isWithinBounds(-1, 0));
         assertFalse(testGameBoard.isWithinBounds(-1, -1));
         assertFalse(testGameBoard.isWithinBounds(0, -1));
+        assertFalse(testGameBoard.isWithinBounds(7, 6));
+        assertFalse(testGameBoard.isWithinBounds(6, 7));
     }
 
     @Test
