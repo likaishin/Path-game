@@ -68,12 +68,25 @@ public class GameFrame extends JFrame {
     
         JButton loadGameButton = new JButton("Load Game");
         loadGameButton.addActionListener(e -> loadGame());
+
+        JButton changeColorButton = new JButton("Change Color");
+        changeColorButton.addActionListener(e -> changeColor());
     
         menuBar.add(optionsMenu);
         menuBar.add(restartButton);
         menuBar.add(saveGameButton);
         menuBar.add(loadGameButton);
+        menuBar.add(changeColorButton);
         setJMenuBar(menuBar);
+    }
+    
+    private void changeColor() {
+        Color newColor = JColorChooser.showDialog(this, "Choose Dot Color", gameManager.getGameBoard().getPlayerDot().getColor());
+        if (newColor != null) {
+            gameManager.getGameBoard().getPlayerDot().setColor(newColor.getRed(), newColor.getGreen(), newColor.getBlue());
+            gamePanel.repaint();
+            gamePanel.requestFocusInWindow();
+        }
     }
     
     

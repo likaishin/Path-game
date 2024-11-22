@@ -118,7 +118,7 @@ public class GamePanel extends JPanel {
     
     // EFFECTS: draws the playerdot onto the gameboard
     private void drawPlayer(Graphics g) {
-        g.setColor(Color.RED);
+        g.setColor(gameManager.getGameBoard().getPlayerDot().getColor());
         int playerCol = gameManager.getGameBoard().getPlayerDot().getDotColumn();
         int playerRow = gameManager.getGameBoard().getPlayerDot().getDotRow();
         int cellWidth = getWidth() / GRID_SIZE;
