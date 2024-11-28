@@ -103,11 +103,9 @@ public class LeaderboardPanel extends JPanel {
     private void filterLeaderboard() {
         String name = filterField.getText().trim();
         if (name.isEmpty()) {
-            updateLeaderboardDisplay(leaderboard.getScores());
+            updateLeaderboardDisplay(leaderboard.getScores()); // Show all scores if no filter
         } else {
-            List<Score> filteredScores = leaderboard.getScores().stream()
-                    .filter(score -> score.getPlayerName().equalsIgnoreCase(name))
-                    .collect(Collectors.toList());
+            List<Score> filteredScores = leaderboard.filterScoresByName(name);
             if (filteredScores.isEmpty()) {
                 leaderboardArea.setText("No scores found for name: " + name);
             } else {
@@ -115,6 +113,7 @@ public class LeaderboardPanel extends JPanel {
             }
         }
     }
+
 
     public void setLeaderboard(Leaderboard leaderboard) {
         this.leaderboard = leaderboard;

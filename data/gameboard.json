@@ -1,6 +1,6 @@
 {
     "score": {
-        "name": "p",
+        "name": "kai",
         "points": 85
     },
     "level": 6,
@@ -12,31 +12,31 @@
             },
             {
                 "column": 3,
-                "row": 2
+                "row": 4
             },
             {
                 "column": 3,
-                "row": 1
+                "row": 5
             },
             {
                 "column": 4,
-                "row": 1
+                "row": 5
             },
             {
                 "column": 4,
-                "row": 2
+                "row": 4
             },
             {
                 "column": 5,
-                "row": 2
+                "row": 4
             },
             {
-                "column": 5,
-                "row": 1
+                "column": 6,
+                "row": 4
             },
             {
-                "column": 5,
-                "row": 0
+                "column": 6,
+                "row": 5
             }
         ],
         "playerDot": {
@@ -47,11 +47,11 @@
             "size": 30,
             "dotColor": {
                 "red": 0,
-                "green": 204,
-                "blue": 204
+                "green": 0,
+                "blue": 0
             }
         },
-        "playerName": "p",
+        "playerName": "kai",
         "playerTrail": [{
             "column": 3,
             "row": 3
