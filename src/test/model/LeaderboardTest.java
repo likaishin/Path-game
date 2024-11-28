@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -51,6 +52,16 @@ public class LeaderboardTest {
         assertEquals(2, testLeaderboard.getSize());
         testLeaderboard.reset();
         assertEquals(0, testLeaderboard.getSize());
+    }
+
+    @Test
+    void testFilterScoresByName() {
+        List<Score> scorelist = new ArrayList<>();
+        List<Score> correct = new ArrayList<>();
+        scorelist.add(playerOne);
+        scorelist.add(playerTwo);
+        correct.add(playerOne);
+        assertEquals(correct, scorelist.filterScoresByName("Jim"));
     }
 
 }

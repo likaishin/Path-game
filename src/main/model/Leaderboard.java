@@ -29,6 +29,7 @@ public class Leaderboard implements Writable {
     // EFFECTS: adds the score into the leaderboard
     public void addScore(Score s) {
         leaderboard.add(s);
+        EventLog.getInstance().logEvent(new Event("score added to leaderboard!"));
     }
 
     // EFFECTS: returns the score at the given index
