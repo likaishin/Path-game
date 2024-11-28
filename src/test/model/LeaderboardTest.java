@@ -56,12 +56,11 @@ public class LeaderboardTest {
 
     @Test
     void testFilterScoresByName() {
-        List<Score> scorelist = new ArrayList<>();
         List<Score> correct = new ArrayList<>();
-        scorelist.add(playerOne);
-        scorelist.add(playerTwo);
+        testLeaderboard.addScore(playerOne);
+        testLeaderboard.addScore(playerTwo);
         correct.add(playerOne);
-        assertEquals(correct, scorelist.filterScoresByName("Jim"));
+        assertEquals(correct, testLeaderboard.filterScoresByName("Jim"));
     }
 
 }

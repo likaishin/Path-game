@@ -1,5 +1,6 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -47,6 +48,18 @@ public class Leaderboard implements Writable {
     public void reset() {
         this.leaderboard = new LinkedList<Score>();
     }
+
+    // EFFECTS: Returns a list of scores filtered by the given name 
+    public List<Score> filterScoresByName(String name) {
+        List<Score> filteredScores = new ArrayList<>();
+        for (Score score : leaderboard) {
+            if (score.getPlayerName().equalsIgnoreCase(name)) {
+                filteredScores.add(score);
+            }
+        }
+        return filteredScores;
+    }
+
 
     @Override
     public JSONObject toJson() {
