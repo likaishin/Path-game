@@ -12,14 +12,12 @@ public class CellTest {
     private Cell testCell;
     private Cell testCell2;
     private Cell testCell3;
-    private Cell testCell4;
     
     @BeforeEach
     void runBefore() {
         testCell = new Cell(10, 5);
         testCell2 = new Cell(10, 5);
         testCell3 = new Cell(10, 4);
-        testCell4 = null;
     }
 
     @Test

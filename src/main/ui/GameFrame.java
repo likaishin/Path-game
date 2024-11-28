@@ -1,5 +1,6 @@
 package ui;
 
+import model.EventLog;
 import model.GameManager;
 import model.PlayerDot;
 import persistence.JsonReader;
@@ -9,6 +10,10 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 import java.io.IOException;
+
+import java.awt.event.WindowEvent;
+import java.awt.event.WindowAdapter;
+
 
 public class GameFrame extends JFrame {
 
@@ -34,6 +39,18 @@ public class GameFrame extends JFrame {
         gamePanel.setFocusable(true);
         gamePanel.requestFocusInWindow();
     
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                System.out.println("Event Log:");
+                for (model.Event event : EventLog.getInstance()) {
+                    System.out.println(event);
+                }
+                System.out.println("Game closed");
+            }
+        });
+
+        
         setVisible(true);
     }
     
@@ -151,4 +168,5 @@ public class GameFrame extends JFrame {
         infoPanel.updateScore();
         infoPanel.updateLevel();
     }
+
 }

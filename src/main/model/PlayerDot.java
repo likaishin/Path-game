@@ -52,6 +52,7 @@ public class PlayerDot {
     // EFFECTS: changes the dot color to the according rgb values 
     public void setColor(int r, int g, int b) {
         this.dotColor = new Color(r, g, b);
+        EventLog.getInstance().logEvent(new Event("Changed dot color"));
     }
 
     public Color getColor() {

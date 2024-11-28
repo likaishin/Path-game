@@ -30,7 +30,7 @@ public class Leaderboard implements Writable {
     // EFFECTS: adds the score into the leaderboard
     public void addScore(Score s) {
         leaderboard.add(s);
-        EventLog.getInstance().logEvent(new Event("score added to leaderboard!"));
+        EventLog.getInstance().logEvent(new Event("Score " + s.getPlayerName() + " with " + s.getScoreNum() + " points added to leaderboard"));
     }
 
     // EFFECTS: returns the score at the given index
@@ -57,6 +57,7 @@ public class Leaderboard implements Writable {
                 filteredScores.add(score);
             }
         }
+        EventLog.getInstance().logEvent(new Event("Filtered leaderboard by " + name));
         return filteredScores;
     }
 

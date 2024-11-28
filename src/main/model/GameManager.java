@@ -4,7 +4,6 @@ import java.util.List;
 
 import org.json.JSONObject;
 
-
 import persistence.Writable;
 
 /*
@@ -62,6 +61,7 @@ public class GameManager implements Writable {
             gameBoard.clearPlayerTrail();
             resetPlayerPosition();
             generateNewLevel();
+            EventLog.getInstance().logEvent(new Event("Progressed to level " + level));
         } else {
             endGame();
         }
@@ -91,6 +91,7 @@ public class GameManager implements Writable {
         gameBoard.clearGeneratedTrail();
         resetPlayerPosition();
         generateNewLevel();
+        EventLog.getInstance().logEvent(new Event("Reset the game"));
     }
 
     // EFFECTS: checks whether the playertrail length is greater than generated trail length

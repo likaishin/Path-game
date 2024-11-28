@@ -38,3 +38,37 @@ being very simple, it can be played over and over again, and the difficulty incr
 - As a user, I want to able to save the current game
 - As a user, I want to able to load the saved game
 - As a user, I want to be able to filter the leaderboard by a specified name
+
+## Phase 4: Task 2:
+Event Log:
+Thu Nov 28 01:29:19 PST 2024
+Changed dot color
+Thu Nov 28 01:29:20 PST 2024
+Progressed to level 2
+Thu Nov 28 01:29:21 PST 2024
+Progressed to level 3
+Thu Nov 28 01:29:23 PST 2024
+Progressed to level 4
+Thu Nov 28 01:29:26 PST 2024
+Score kai with 26 points added to leaderboard
+Thu Nov 28 01:29:33 PST 2024
+Progressed to level 5
+Thu Nov 28 01:29:35 PST 2024
+Progressed to level 6
+Thu Nov 28 01:29:38 PST 2024
+Score kai with 85 points added to leaderboard
+Thu Nov 28 01:29:47 PST 2024
+Reset the game
+Thu Nov 28 01:29:51 PST 2024
+Changed dot color
+Thu Nov 28 01:29:52 PST 2024
+Progressed to level 2
+Thu Nov 28 01:29:53 PST 2024
+Progressed to level 3
+Thu Nov 28 01:29:57 PST 2024
+Score kai with 11 points added to leaderboard
+Thu Nov 28 01:30:01 PST 2024
+Filtered leaderboard by kai
+Thu Nov 28 01:30:05 PST 2024
+Filtered leaderboard by john
+Game closed
