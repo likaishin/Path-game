@@ -5,7 +5,7 @@
 ### What will the application *do*?
 
 The application will be a simple pattern memorization game that increments in difficulty 
-as the user progresses through stages. The game will begin with a 3x3 grid lay out, with
+as the user progresses through stages. The game will begin with a 7x7 grid lay out, with
 a circle in a random grid that indicates starting position of the user. There will then be 
 a path ("pattern") that is first shown to the user with each movement of the circle leaving 
 a colored trail, after which the circle will reset to the initial tile it was located. 
@@ -72,6 +72,3 @@ Filtered leaderboard by kai
 Thu Nov 28 01:30:05 PST 2024
 Filtered leaderboard by john
 Game closed
-
-## Phase 4 : Task 3
-

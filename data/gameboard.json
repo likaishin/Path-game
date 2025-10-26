@@ -1,9 +1,9 @@
 {
     "score": {
-        "name": "kai",
-        "points": 50
+        "name": "andy",
+        "points": 196
     },
-    "level": 5,
+    "level": 8,
     "gameBoard": {
         "generatedTrail": [
             {
@@ -11,28 +11,40 @@
                 "row": 3
             },
             {
-                "column": 2,
-                "row": 3
-            },
-            {
-                "column": 1,
-                "row": 3
-            },
-            {
-                "column": 1,
+                "column": 3,
                 "row": 4
             },
             {
-                "column": 0,
+                "column": 3,
+                "row": 5
+            },
+            {
+                "column": 3,
+                "row": 6
+            },
+            {
+                "column": 4,
+                "row": 6
+            },
+            {
+                "column": 5,
+                "row": 6
+            },
+            {
+                "column": 6,
+                "row": 6
+            },
+            {
+                "column": 6,
+                "row": 5
+            },
+            {
+                "column": 6,
                 "row": 4
             },
             {
-                "column": 0,
+                "column": 6,
                 "row": 3
-            },
-            {
-                "column": 0,
-                "row": 2
             }
         ],
         "playerDot": {
@@ -42,12 +54,12 @@
             },
             "size": 30,
             "dotColor": {
-                "red": 51,
-                "green": 255,
-                "blue": 204
+                "red": 204,
+                "green": 204,
+                "blue": 0
             }
         },
-        "playerName": "kai",
+        "playerName": "andy",
         "playerTrail": [{
             "column": 3,
             "row": 3
